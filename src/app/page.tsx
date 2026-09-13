@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { MediaCard } from "@/components/MediaCard";
 import { HorizontalShelf } from "@/components/HorizontalShelf";
 import { albums, artists, categories, getAlbum, getTrack, playlists } from "@/lib/demo-data";
@@ -18,6 +19,13 @@ export default function HomePage() {
   const hydrated = useLibraryHydrated();
   const playContext = usePlayerStore((s) => s.playContext);
   const recentlyPlayed = useLibraryStore((s) => s.recentlyPlayed);
+  // Time-of-day greeting depends on the visitor's local clock, which the
+  // server can't know at prerender time, so it's rendered after mount only.
+  const [timeGreeting, setTimeGreeting] = useState<string | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clock reading can't be known during SSR
+    setTimeGreeting(greeting());
+  }, []);
 
   const recentTracks = hydrated ? recentlyPlayed.map(getTrack).filter((t): t is NonNullable<typeof t> => !!t) : [];
 
@@ -34,7 +42,7 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col gap-8 pt-4">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{greeting()}</h1>
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{timeGreeting ?? "Welcome back"}</h1>
 
       {recentTracks.length > 0 && (
         <HorizontalShelf title="Continue Listening">
