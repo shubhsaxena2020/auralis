@@ -114,6 +114,34 @@ export const useLibraryStore = create<LibraryState>()(
         })),
       clearSearchHistory: () => set({ searchHistory: [] }),
     }),
-    { name: "auralis-library" }
+    {
+      name: "auralis-library",
+      // localStorage can hold anything — a stale schema, hand-edited JSON,
+      // or garbage from a browser extension. Without this, a single bad
+      // field (e.g. `likedTrackIds: null`) throws on the first `.includes`
+      // call and permanently crashes the app on every reload.
+      merge: (persistedState, currentState) => {
+        const persisted = (persistedState ?? {}) as Partial<LibraryState>;
+        const asStringArray = (value: unknown): string[] =>
+          Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+        const isPlaylist = (value: unknown): value is Playlist =>
+          !!value &&
+          typeof value === "object" &&
+          typeof (value as Playlist).id === "string" &&
+          Array.isArray((value as Playlist).trackIds);
+
+        return {
+          ...currentState,
+          likedTrackIds: asStringArray(persisted.likedTrackIds),
+          savedAlbumIds: asStringArray(persisted.savedAlbumIds),
+          followedArtistIds: asStringArray(persisted.followedArtistIds),
+          recentlyPlayed: asStringArray(persisted.recentlyPlayed),
+          searchHistory: asStringArray(persisted.searchHistory),
+          userPlaylists: Array.isArray(persisted.userPlaylists)
+            ? persisted.userPlaylists.filter(isPlaylist)
+            : [],
+        };
+      },
+    }
   )
 );

@@ -98,8 +98,8 @@ export function searchAll(query: string) {
   const q = query.trim().toLowerCase();
   if (!q) return { tracks: [], albums: [], artists: [], playlists: [] };
   return {
-    tracks: tracks.filter((t) => t.title.toLowerCase().includes(q)),
-    albums: albums.filter((a) => a.title.toLowerCase().includes(q)),
+    tracks: tracks.filter((t) => t.title.toLowerCase().includes(q) || getArtist(t.artistId)?.name.toLowerCase().includes(q)),
+    albums: albums.filter((a) => a.title.toLowerCase().includes(q) || getArtist(a.artistId)?.name.toLowerCase().includes(q)),
     artists: artists.filter((a) => a.name.toLowerCase().includes(q)),
     playlists: playlists.filter((p) => p.title.toLowerCase().includes(q)),
   };

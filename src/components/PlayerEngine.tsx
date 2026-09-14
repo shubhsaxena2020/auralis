@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "@/stores/player-store";
 import { useLibraryStore } from "@/stores/library-store";
-import { synthTrackUrl } from "@/lib/synth-audio";
+import { releaseUnusedTracks, synthTrackUrl, trackCacheKey } from "@/lib/synth-audio";
 import { getAlbum, getArtist, getTrack } from "@/lib/demo-data";
 import { coverDataUri } from "@/lib/cover";
 
@@ -26,7 +26,21 @@ export function PlayerEngine() {
     if (!audioRef.current) audioRef.current = new Audio();
     const audio = audioRef.current;
     const onTimeUpdate = () => setProgress(audio.currentTime);
-    const onEnded = () => onTrackEnded();
+    const onEnded = () => {
+      // Repeat-one restarts the same <audio> element directly: currentTrackId
+      // and isPlaying are both unchanged, so nothing else would tell the
+      // element to play again.
+      if (usePlayerStore.getState().repeatMode === "one") {
+        audio.currentTime = 0;
+        setProgress(0);
+        audio.play().catch(() => {
+          setError("Playback was blocked. Press play to start audio.");
+          setIsPlaying(false);
+        });
+        return;
+      }
+      onTrackEnded();
+    };
     audio.addEventListener("timeupdate", onTimeUpdate);
     audio.addEventListener("ended", onEnded);
     return () => {
@@ -43,16 +57,27 @@ export function PlayerEngine() {
     if (!track) return;
     let cancelled = false;
     setDuration(track.duration);
-    synthTrackUrl(track.id, track.duration).then((url) => {
-      if (cancelled) return;
-      audio.src = url;
-      audio.currentTime = 0;
-      pushRecentlyPlayed(track.id);
-      audio.play().catch(() => {
-        setError("Playback was blocked. Press play to start audio.");
+    releaseUnusedTracks(trackCacheKey(track.id, track.duration));
+    synthTrackUrl(track.id, track.duration)
+      .then((url) => {
+        if (cancelled) return;
+        audio.src = url;
+        audio.currentTime = 0;
+        pushRecentlyPlayed(track.id);
+        // The user may have paused (or skipped away) while synthesis was
+        // still rendering; only auto-play if we're still meant to be playing.
+        if (usePlayerStore.getState().isPlaying) {
+          audio.play().catch(() => {
+            setError("Playback was blocked. Press play to start audio.");
+            setIsPlaying(false);
+          });
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setError("This track couldn't be generated. Try another one.");
         setIsPlaying(false);
       });
-    });
     if ("mediaSession" in navigator) {
       const artist = getArtist(track.artistId);
       const album = getAlbum(track.albumId);
@@ -98,13 +123,22 @@ export function PlayerEngine() {
   useEffect(() => {
     if (!("mediaSession" in navigator)) return;
     const s = usePlayerStore.getState();
-    navigator.mediaSession.setActionHandler("play", () => s.togglePlay());
-    navigator.mediaSession.setActionHandler("pause", () => s.togglePlay());
+    // play/pause must be idempotent — an OS transport control asserts a
+    // target state, it doesn't ask to flip whatever state we're currently in.
+    navigator.mediaSession.setActionHandler("play", () => s.setIsPlaying(true));
+    navigator.mediaSession.setActionHandler("pause", () => s.setIsPlaying(false));
     navigator.mediaSession.setActionHandler("previoustrack", () => s.previous());
     navigator.mediaSession.setActionHandler("nexttrack", () => s.next());
     navigator.mediaSession.setActionHandler("seekto", (details) => {
       if (details.seekTime !== undefined) s.seek(details.seekTime);
     });
+    return () => {
+      navigator.mediaSession.setActionHandler("play", null);
+      navigator.mediaSession.setActionHandler("pause", null);
+      navigator.mediaSession.setActionHandler("previoustrack", null);
+      navigator.mediaSession.setActionHandler("nexttrack", null);
+      navigator.mediaSession.setActionHandler("seekto", null);
+    };
   }, []);
 
   return null;

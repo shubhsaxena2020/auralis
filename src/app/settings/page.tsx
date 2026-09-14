@@ -15,21 +15,27 @@ export default function SettingsPage() {
 
       <section className="flex flex-col gap-2 rounded-[var(--radius-md)] bg-[var(--surface-elevated)] p-4">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">Spotify Mode</h2>
+        <p className="text-sm font-medium text-[var(--text-primary)]">Not implemented in this release.</p>
         <p className="text-sm text-[var(--text-secondary)]">
-          Status:{" "}
+          Demo Mode is currently the only functional playback mode. Spotify integration is architecturally reserved
+          behind a <code className="rounded bg-[var(--surface)] px-1">MusicProvider</code> boundary
+          (<code className="rounded bg-[var(--surface)] px-1">src/lib/spotify.ts</code>) for a future build, but no
+          OAuth flow and no Web Playback SDK integration exist yet.
+        </p>
+        <p className="text-sm text-[var(--text-secondary)]">
+          Setting <code className="rounded bg-[var(--surface)] px-1">SPOTIFY_CLIENT_ID</code>,{" "}
+          <code className="rounded bg-[var(--surface)] px-1">SPOTIFY_CLIENT_SECRET</code>, and{" "}
+          <code className="rounded bg-[var(--surface)] px-1">SPOTIFY_REDIRECT_URI</code> in the deployment environment
+          does <span className="font-medium text-[var(--text-primary)]">not</span> activate anything by itself — it
+          only flips the status below, which the app does not currently act on:
+        </p>
+        <p className="text-sm text-[var(--text-secondary)]">
+          Environment variables detected:{" "}
           <span className={isSpotifyConfigured ? "font-medium text-[var(--accent)]" : "font-medium text-[var(--text-muted)]"}>
-            {isSpotifyConfigured ? "Configured" : "Not configured"}
+            {isSpotifyConfigured ? "yes" : "no"}
           </span>
         </p>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Spotify Mode is an optional enhancement that activates automatically once{" "}
-          <code className="rounded bg-[var(--surface)] px-1">SPOTIFY_CLIENT_ID</code>,{" "}
-          <code className="rounded bg-[var(--surface)] px-1">SPOTIFY_CLIENT_SECRET</code>, and{" "}
-          <code className="rounded bg-[var(--surface)] px-1">SPOTIFY_REDIRECT_URI</code> are set in the deployment
-          environment. It has not been implemented in this build — the architecture reserves the
-          <code className="rounded bg-[var(--surface)] px-1 ml-1">MusicProvider</code> boundary for it, but the OAuth
-          flow and Web Playback SDK integration are not wired up. Requesting only the scopes actually needed:
-        </p>
+        <p className="text-sm text-[var(--text-secondary)]">When implemented, it will request only the scopes it needs:</p>
         <ul className="ml-4 list-disc text-sm text-[var(--text-secondary)]">
           {SPOTIFY_SCOPES.map((s) => (
             <li key={s}>{s}</li>

@@ -48,8 +48,23 @@ function audioBufferToWav(buffer: AudioBuffer): ArrayBuffer {
 
 const cache = new Map<string, Promise<string>>();
 
+export function trackCacheKey(seed: string, duration: number): string {
+  return `${seed}:${duration}`;
+}
+
+// Each generated WAV is tens of megabytes. Without this, every track a
+// session plays stays in memory for the life of the tab. Call this whenever
+// the active track changes to free everything except what's about to play.
+export function releaseUnusedTracks(exceptKey: string) {
+  for (const [key, promise] of cache) {
+    if (key === exceptKey) continue;
+    promise.then((url) => URL.revokeObjectURL(url)).catch(() => {});
+    cache.delete(key);
+  }
+}
+
 export function synthTrackUrl(seed: string, duration: number): Promise<string> {
-  const key = `${seed}:${duration}`;
+  const key = trackCacheKey(seed, duration);
   const existing = cache.get(key);
   if (existing) return existing;
 
@@ -80,6 +95,7 @@ export function synthTrackUrl(seed: string, duration: number): Promise<string> {
     return URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
   })();
 
+  promise.catch(() => cache.delete(key));
   cache.set(key, promise);
   return promise;
 }

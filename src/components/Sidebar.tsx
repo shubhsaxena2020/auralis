@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import { Heart, Home, Library, ListMusic, Plus, Search, Settings } from "lucide-react";
 import { playlists as demoPlaylists } from "@/lib/demo-data";
 import { useLibraryStore } from "@/stores/library-store";
+import { useLibraryHydrated } from "@/lib/use-library-hydrated";
 
 const NAV = [
   { href: "/", label: "Home", icon: Home },
@@ -14,12 +14,11 @@ const NAV = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const hydrated = useLibraryHydrated();
   const userPlaylists = useLibraryStore((s) => s.userPlaylists);
   const createPlaylist = useLibraryStore((s) => s.createPlaylist);
-  const [filter, setFilter] = useState<"all" | "playlists">("all");
 
-  const allPlaylists = [...userPlaylists, ...demoPlaylists];
-  const visible = filter === "all" ? allPlaylists : allPlaylists;
+  const visible = [...(hydrated ? userPlaylists : []), ...demoPlaylists];
 
   return (
     <aside
@@ -63,27 +62,6 @@ export function Sidebar() {
             className="rounded-full p-1.5 text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]"
           >
             <Plus size={18} />
-          </button>
-        </div>
-
-        <div className="flex gap-2 px-2">
-          <button
-            type="button"
-            onClick={() => setFilter("all")}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
-              filter === "all" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"
-            }`}
-          >
-            All
-          </button>
-          <button
-            type="button"
-            onClick={() => setFilter("playlists")}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
-              filter === "playlists" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"
-            }`}
-          >
-            Playlists
           </button>
         </div>
 

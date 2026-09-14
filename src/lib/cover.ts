@@ -29,10 +29,15 @@ export function coverDataUri(seed: string, size = 300): string {
     const cx = (hh % 100) + (i * 37) % 100;
     const cy = ((hh >> 8) % 100) + (i * 53) % 100;
     const r = 30 + (hh % 70);
-    const color = palette[(hh + i) % 2];
-    const opacity = (0.35 + ((hh >> 4) % 40) / 100).toFixed(2);
+    // The first shape always uses the bright accent color at a visible
+    // opacity floor, centered, so no seed can hash into an all-dark,
+    // near-invisible cover. Remaining shapes keep the hash-driven variety.
+    const color = i === 0 ? palette[0] : palette[(hh + i) % 2];
+    const opacity = i === 0 ? "0.55" : (0.35 + ((hh >> 4) % 40) / 100).toFixed(2);
+    const finalCx = i === 0 ? 50 : cx % 100;
+    const finalCy = i === 0 ? 50 : cy % 100;
     shapes.push(
-      `<circle cx="${cx % 100}%" cy="${cy % 100}%" r="${r}" fill="${color}" fill-opacity="${opacity}" />`
+      `<circle cx="${finalCx}%" cy="${finalCy}%" r="${r}" fill="${color}" fill-opacity="${opacity}" />`
     );
   }
   const rotate = h % 360;

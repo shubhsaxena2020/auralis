@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Heart, MoreHorizontal, Pause, Play, Plus } from "lucide-react";
 import type { Track } from "@/lib/types";
 import { getAlbum, getArtist } from "@/lib/demo-data";
 import { coverDataUri } from "@/lib/cover";
 import { usePlayerStore } from "@/stores/player-store";
 import { useLibraryStore } from "@/stores/library-store";
+import { useLibraryHydrated } from "@/lib/use-library-hydrated";
+import { useDismiss } from "@/lib/use-dismiss";
 
 function formatDuration(sec: number) {
   const m = Math.floor(sec / 60);
@@ -28,11 +30,16 @@ type Props = {
 
 export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useDismiss(menuRef, menuOpen, closeMenu);
   const currentTrackId = usePlayerStore((s) => s.currentTrackId);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const togglePlay = usePlayerStore((s) => s.togglePlay);
   const addToQueue = usePlayerStore((s) => s.addToQueue);
-  const isLiked = useLibraryStore((s) => s.isLiked(track.id));
+  const hydrated = useLibraryHydrated();
+  const isLikedRaw = useLibraryStore((s) => s.isLiked(track.id));
+  const isLiked = hydrated && isLikedRaw;
   const toggleLike = useLibraryStore((s) => s.toggleLike);
   const artist = getArtist(track.artistId);
   const album = getAlbum(track.albumId);
@@ -51,7 +58,7 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
         if (isCurrent) togglePlay();
         else onPlay();
       }}
-      className={`group grid grid-cols-[24px_1fr_auto] items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2 sm:grid-cols-[24px_40px_1fr_auto_auto] ${
+      className={`group grid grid-cols-[24px_1fr_auto_auto] items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2 sm:grid-cols-[24px_40px_1fr_auto_auto] ${
         isCurrent ? "bg-[var(--surface-elevated)]" : "hover:bg-[var(--surface-elevated)]"
       }`}
     >
@@ -81,11 +88,11 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
           e.stopPropagation();
           toggleLike(track.id);
         }}
-        className="hidden text-[var(--text-secondary)] hover:text-[var(--accent)] sm:block"
+        className="-m-2 p-2 text-[var(--text-secondary)] hover:text-[var(--accent)]"
       >
         <Heart size={16} fill={isLiked ? "var(--accent)" : "none"} color={isLiked ? "var(--accent)" : "currentColor"} />
       </button>
-      <div className="relative flex items-center gap-3 justify-self-end">
+      <div ref={menuRef} className="relative flex items-center gap-3 justify-self-end">
         <span className="text-xs tabular-nums text-[var(--text-secondary)]">{formatDuration(track.duration)}</span>
         <button
           type="button"
@@ -94,7 +101,7 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
             e.stopPropagation();
             setMenuOpen((v) => !v);
           }}
-          className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="-m-2 p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         >
           <MoreHorizontal size={18} />
         </button>

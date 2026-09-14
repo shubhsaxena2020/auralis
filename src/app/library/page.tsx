@@ -20,8 +20,8 @@ export default function LibraryPage() {
 
   const items = useMemo(() => {
     const list: { id: string; type: "playlist" | "artist" | "album" | "liked"; title: string; subtitle: string; coverSeed: string; href: string; round?: boolean }[] = [];
-    list.push({ id: "liked", type: "liked", title: "Liked Songs", subtitle: "Playlist", coverSeed: "liked", href: "/collection/tracks" });
     if (filter === "all" || filter === "playlists") {
+      list.push({ id: "liked", type: "liked", title: "Liked Songs", subtitle: "Playlist", coverSeed: "liked", href: "/collection/tracks" });
       for (const p of [...userPlaylists, ...demoPlaylists]) {
         list.push({ id: p.id, type: "playlist", title: p.title, subtitle: p.editable ? "Your playlist" : "Playlist", coverSeed: p.coverSeed, href: `/playlist/${p.id}` });
       }
@@ -74,7 +74,8 @@ export default function LibraryPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search your library"
             aria-label="Search your library"
-            className="rounded-full bg-[var(--surface-elevated)] py-1.5 pr-3 pl-8 text-sm placeholder:text-[var(--text-muted)] focus:outline-none"
+            enterKeyHint="search"
+            className="rounded-full bg-[var(--surface-elevated)] py-1.5 pr-3 pl-8 text-base placeholder:text-[var(--text-muted)] focus:outline-none sm:text-sm"
           />
         </div>
       </div>

@@ -8,6 +8,7 @@ import { PlayerBar } from "./PlayerBar";
 import { NowPlayingPanel } from "./NowPlayingPanel";
 import { PlayerEngine } from "./PlayerEngine";
 import { KeyboardShortcuts } from "./KeyboardShortcuts";
+import { PlaybackErrorToast } from "./PlaybackErrorToast";
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -26,6 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <MobileNav />
       <PlayerEngine />
       <KeyboardShortcuts />
+      <PlaybackErrorToast />
     </div>
   );
 }

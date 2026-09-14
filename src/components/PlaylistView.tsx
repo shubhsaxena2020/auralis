@@ -1,17 +1,21 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Pencil, Play, Plus, Shuffle, Trash2, X } from "lucide-react";
 import { EntityHeader } from "@/components/EntityHeader";
 import { TrackRow } from "@/components/TrackRow";
 import { getPlaylist, getTrack, tracks as allTracks } from "@/lib/demo-data";
 import { usePlayerStore } from "@/stores/player-store";
 import { useLibraryStore } from "@/stores/library-store";
+import { useLibraryHydrated } from "@/lib/use-library-hydrated";
+import { useDismiss } from "@/lib/use-dismiss";
 
 export function PlaylistView({ playlistId }: { playlistId: string }) {
   const router = useRouter();
-  const userPlaylists = useLibraryStore((s) => s.userPlaylists);
+  const hydrated = useLibraryHydrated();
+  const userPlaylistsRaw = useLibraryStore((s) => s.userPlaylists);
+  const userPlaylists = hydrated ? userPlaylistsRaw : [];
   const renamePlaylist = useLibraryStore((s) => s.renamePlaylist);
   const deletePlaylist = useLibraryStore((s) => s.deletePlaylist);
   const addTrackToPlaylist = useLibraryStore((s) => s.addTrackToPlaylist);
@@ -25,6 +29,12 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerQuery, setPickerQuery] = useState("");
+  const deleteDialogRef = useRef<HTMLDivElement>(null);
+  const closeDeleteDialog = useCallback(() => setConfirmDelete(false), []);
+  useDismiss(deleteDialogRef, confirmDelete, closeDeleteDialog);
+  const pickerDialogRef = useRef<HTMLDivElement>(null);
+  const closePicker = useCallback(() => setPickerOpen(false), []);
+  useDismiss(pickerDialogRef, pickerOpen, closePicker);
 
   const playlist = userPlaylists.find((p) => p.id === playlistId) ?? getPlaylist(playlistId);
   const editable = !!playlist?.editable;
@@ -35,6 +45,12 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
   }, [pickerQuery]);
 
   if (!playlist) {
+    // A user-created playlist only exists in localStorage, so before hydration
+    // finishes this is indistinguishable from "not found" — show a neutral
+    // loading state rather than briefly claiming the playlist doesn't exist.
+    if (!hydrated) {
+      return <p className="pt-8 text-[var(--text-secondary)]">Loading playlist…</p>;
+    }
     return <p className="pt-8 text-[var(--text-secondary)]">This playlist isn&rsquo;t available.</p>;
   }
 
@@ -143,7 +159,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
 
       {confirmDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="Confirm delete playlist">
-          <div className="w-full max-w-sm rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+          <div ref={deleteDialogRef} className="w-full max-w-sm rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
             <h2 className="text-lg font-semibold">Delete &ldquo;{playlist.title}&rdquo;?</h2>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">This can&rsquo;t be undone.</p>
             <div className="mt-4 flex justify-end gap-3">
@@ -167,7 +183,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
 
       {pickerOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="Add songs to playlist">
-          <div className="flex max-h-[70vh] w-full max-w-md flex-col rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-elevated)] p-4">
+          <div ref={pickerDialogRef} className="flex max-h-[70vh] w-full max-w-md flex-col rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-elevated)] p-4">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-lg font-semibold">Add songs</h2>
               <button type="button" aria-label="Close" onClick={() => setPickerOpen(false)} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">

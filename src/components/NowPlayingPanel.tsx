@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { ChevronDown, Heart, Pause, Play, SkipBack, SkipForward, Trash2, X } from "lucide-react";
 import { usePlayerStore } from "@/stores/player-store";
 import { useLibraryStore } from "@/stores/library-store";
@@ -10,16 +9,18 @@ import { getAlbum, getArtist, getTrack } from "@/lib/demo-data";
 import { coverDataUri } from "@/lib/cover";
 
 function QueueList() {
-  const currentTrackId = usePlayerStore((s) => s.currentTrackId);
+  const contextCursorId = usePlayerStore((s) => s.contextCursorId);
   const manualQueue = usePlayerStore((s) => s.manualQueue);
   const contextQueue = usePlayerStore((s) => s.contextQueue);
   const shuffleOn = usePlayerStore((s) => s.shuffle);
   const shuffledQueue = usePlayerStore((s) => s.shuffledQueue);
   const removeFromQueue = usePlayerStore((s) => s.removeFromQueue);
   const clearQueue = usePlayerStore((s) => s.clearQueue);
+  const playContext = usePlayerStore((s) => s.playContext);
+  const context = usePlayerStore((s) => s.context);
 
   const order = shuffleOn ? shuffledQueue : contextQueue;
-  const idx = order.indexOf(currentTrackId ?? "");
+  const idx = order.indexOf(contextCursorId ?? "");
   const upNext = idx >= 0 ? order.slice(idx + 1) : [];
 
   return (
@@ -57,9 +58,15 @@ function QueueList() {
             if (!t) return null;
             const artist = getArtist(t.artistId);
             return (
-              <li key={id} className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 hover:bg-[var(--surface-elevated)]">
-                <span className="truncate text-sm text-[var(--text-primary)]">{t.title}</span>
-                <span className="truncate text-xs text-[var(--text-secondary)]">{artist?.name}</span>
+              <li key={id}>
+                <button
+                  type="button"
+                  onClick={() => playContext(id, contextQueue, context)}
+                  className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left hover:bg-[var(--surface-elevated)]"
+                >
+                  <span className="truncate text-sm text-[var(--text-primary)]">{t.title}</span>
+                  <span className="truncate text-xs text-[var(--text-secondary)]">{artist?.name}</span>
+                </button>
               </li>
             );
           })}
@@ -134,7 +141,6 @@ export function NowPlayingPanel() {
   const queueOpen = usePlayerStore((s) => s.queueOpen);
   const setOpen = usePlayerStore((s) => s.setNowPlayingOpen);
   const setQueueOpen = usePlayerStore((s) => s.setQueueOpen);
-  const [mobileTab, setMobileTab] = useState<"playing" | "queue">("playing");
 
   const showDesktop = open || queueOpen;
   const desktopTab: "playing" | "queue" = open ? "playing" : "queue";
@@ -180,8 +186,10 @@ export function NowPlayingPanel() {
         </aside>
       )}
 
-      {/* Mobile full-screen sheet */}
-      {open && (
+      {/* Mobile full-screen sheet. Driven by the same open/queueOpen flags as
+          the desktop panel (mutually exclusive at the store level) so it
+          stays reachable — and on the right tab — even after a resize. */}
+      {(open || queueOpen) && (
         <div className="fixed inset-0 z-40 flex flex-col bg-[var(--bg)] md:hidden">
           <div className="flex items-center justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))]">
             <button type="button" aria-label="Close now playing" onClick={close} className="text-[var(--text-primary)]">
@@ -190,22 +198,22 @@ export function NowPlayingPanel() {
             <div className="flex gap-1 rounded-full bg-[var(--surface)] p-1">
               <button
                 type="button"
-                onClick={() => setMobileTab("playing")}
-                className={`rounded-full px-3 py-1 text-xs font-medium ${mobileTab === "playing" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
+                onClick={() => setOpen(true)}
+                className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "playing" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
               >
                 Now Playing
               </button>
               <button
                 type="button"
-                onClick={() => setMobileTab("queue")}
-                className={`rounded-full px-3 py-1 text-xs font-medium ${mobileTab === "queue" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
+                onClick={() => setQueueOpen(true)}
+                className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "queue" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
               >
                 Queue
               </button>
             </div>
             <span className="w-[26px]" />
           </div>
-          {mobileTab === "playing" ? <NowPlayingContent /> : <QueueList />}
+          {desktopTab === "playing" ? <NowPlayingContent /> : <QueueList />}
         </div>
       )}
     </>

@@ -12,6 +12,14 @@
 
 # testing
 /coverage
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+
+# audit reports and screenshots from ad-hoc Playwright MCP sessions
+.audit/*.log
+.playwright-mcp/
 
 # next.js
 /.next/

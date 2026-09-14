@@ -12,6 +12,10 @@ function shuffle<T>(arr: T[]): T[] {
 
 type PlayerState = {
   currentTrackId: string | null;
+  // The track the context (playlist/album/artist) queue is bookmarked at.
+  // Distinct from currentTrackId so that manually-queued detours don't lose
+  // the listener's place in the original context.
+  contextCursorId: string | null;
   context: QueueSourceContext;
   contextQueue: string[];
   shuffledQueue: string[];
@@ -21,6 +25,7 @@ type PlayerState = {
   progress: number;
   duration: number;
   volume: number;
+  lastVolume: number;
   muted: boolean;
   shuffle: boolean;
   repeatMode: RepeatMode;
@@ -53,6 +58,7 @@ type PlayerState = {
 
 export const usePlayerStore = create<PlayerState>((set, get) => ({
   currentTrackId: null,
+  contextCursorId: null,
   context: { type: "none", id: "" },
   contextQueue: [],
   shuffledQueue: [],
@@ -62,6 +68,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
   progress: 0,
   duration: 0,
   volume: 0.8,
+  lastVolume: 0.8,
   muted: false,
   shuffle: false,
   repeatMode: "off",
@@ -75,8 +82,9 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     const nextHistory = currentTrackId ? [...history, currentTrackId].slice(-50) : history;
     set({
       currentTrackId: trackId,
+      contextCursorId: trackId,
       contextQueue: queueIds,
-      shuffledQueue: isShuffled ? shuffle(queueIds.filter((id) => id !== trackId)) : [],
+      shuffledQueue: isShuffled ? [trackId, ...shuffle(queueIds.filter((id) => id !== trackId))] : [],
       context,
       isPlaying: true,
       progress: 0,
@@ -96,13 +104,13 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
         currentTrackId: head,
         manualQueue: rest,
         history: s.currentTrackId ? [...s.history, s.currentTrackId].slice(-50) : s.history,
-        isPlaying: true,
+        isPlaying: s.isPlaying,
         progress: 0,
       });
       return;
     }
     const order = s.shuffle ? s.shuffledQueue : s.contextQueue;
-    const idx = order.indexOf(s.currentTrackId ?? "");
+    const idx = order.indexOf(s.contextCursorId ?? "");
     let nextId: string | null = null;
     if (idx >= 0 && idx < order.length - 1) {
       nextId = order[idx + 1];
@@ -115,8 +123,9 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     }
     set({
       currentTrackId: nextId,
+      contextCursorId: nextId,
       history: s.currentTrackId ? [...s.history, s.currentTrackId].slice(-50) : s.history,
-      isPlaying: true,
+      isPlaying: s.isPlaying,
       progress: 0,
     });
   },
@@ -134,8 +143,9 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     }
     set({
       currentTrackId: prevId,
+      contextCursorId: s.contextQueue.includes(prevId) ? prevId : s.contextCursorId,
       history: s.history.slice(0, -1),
-      isPlaying: true,
+      isPlaying: s.isPlaying,
       progress: 0,
     });
   },
@@ -153,12 +163,22 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
   setDuration: (t) => set({ duration: t }),
   seek: (t) => set({ seekRequest: t, progress: t }),
   clearSeekRequest: () => set({ seekRequest: null }),
-  setVolume: (v) => set({ volume: v, muted: v === 0 }),
-  toggleMute: () => set((s) => ({ muted: !s.muted })),
+  setVolume: (v) => set((s) => ({ volume: v, muted: v === 0, lastVolume: v > 0 ? v : s.lastVolume })),
+  toggleMute: () =>
+    set((s) => {
+      const unmuting = s.muted;
+      if (unmuting && s.volume === 0) {
+        return { muted: false, volume: s.lastVolume > 0 ? s.lastVolume : 0.8 };
+      }
+      return { muted: !s.muted };
+    }),
   toggleShuffle: () =>
     set((s) => ({
       shuffle: !s.shuffle,
-      shuffledQueue: !s.shuffle ? shuffle(s.contextQueue.filter((id) => id !== s.currentTrackId)) : [],
+      shuffledQueue:
+        !s.shuffle && s.contextCursorId
+          ? [s.contextCursorId, ...shuffle(s.contextQueue.filter((id) => id !== s.contextCursorId))]
+          : [],
     })),
   cycleRepeat: () =>
     set((s) => ({
@@ -169,6 +189,6 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     set((s) => ({ manualQueue: s.manualQueue.filter((_, i) => i !== index) })),
   clearQueue: () => set({ manualQueue: [] }),
   setError: (e) => set({ error: e }),
-  setQueueOpen: (v) => set({ queueOpen: v }),
-  setNowPlayingOpen: (v) => set({ nowPlayingOpen: v }),
+  setQueueOpen: (v) => set(v ? { queueOpen: true, nowPlayingOpen: false } : { queueOpen: false }),
+  setNowPlayingOpen: (v) => set(v ? { nowPlayingOpen: true, queueOpen: false } : { nowPlayingOpen: false }),
 }));

@@ -7,13 +7,16 @@ import { TrackRow } from "@/components/TrackRow";
 import { categories, searchAll } from "@/lib/demo-data";
 import { usePlayerStore } from "@/stores/player-store";
 import { useLibraryStore } from "@/stores/library-store";
+import { useLibraryHydrated } from "@/lib/use-library-hydrated";
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const hydrated = useLibraryHydrated();
   const playContext = usePlayerStore((s) => s.playContext);
-  const searchHistory = useLibraryStore((s) => s.searchHistory);
+  const searchHistoryRaw = useLibraryStore((s) => s.searchHistory);
+  const searchHistory = hydrated ? searchHistoryRaw : [];
   const addSearchHistory = useLibraryStore((s) => s.addSearchHistory);
   const clearSearchHistory = useLibraryStore((s) => s.clearSearchHistory);
 
@@ -29,7 +32,10 @@ export default function SearchPage() {
   }, [debounced]);
 
   const results = debounced.trim() ? searchAll(debounced) : null;
-  const hasResults = results && (results.tracks.length || results.albums.length || results.artists.length || results.playlists.length);
+  const hasResults = Boolean(
+    results &&
+      (results.tracks.length > 0 || results.albums.length > 0 || results.artists.length > 0 || results.playlists.length > 0)
+  );
 
   return (
     <div className="flex flex-col gap-6 pt-4">
@@ -45,7 +51,11 @@ export default function SearchPage() {
           }}
           placeholder="What do you want to listen to?"
           aria-label="Search tracks, artists, albums, and playlists"
-          className="w-full rounded-full bg-[var(--surface-elevated)] py-3 pr-10 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+          enterKeyHint="search"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          className="w-full rounded-full bg-[var(--surface-elevated)] py-3 pr-10 pl-10 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-sm"
         />
         {query && (
           <button type="button" aria-label="Clear search" onClick={() => setQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
