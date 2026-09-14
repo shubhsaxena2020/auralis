@@ -39,8 +39,9 @@ test("manually queued track plays next, then playlist resumes after (regression)
   await expect(page.getByText("Drift Cipher").first()).toBeVisible();
 
   // Manual queue is now empty; Next should resume the original Focus
-  // playlist from where it left off, not stop dead.
+  // playlist from its bookmark (still "Low Water", the manual detour never
+  // moved it) — the next context track is "Slow Static", not a dead stop.
   await page.getByRole("button", { name: "Next" }).click();
   await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible();
-  await expect(page.getByText("Nothing playing")).toHaveCount(0);
+  await expect(page.getByTestId("now-playing-title")).toHaveText("Slow Static");
 });

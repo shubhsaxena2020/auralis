@@ -24,7 +24,12 @@ test("space inside the search input types a space instead of toggling playback",
   await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible();
 });
 
-test("the shortcuts help overlay opens on ? and closes on Escape", async ({ page }) => {
+test("the shortcuts help overlay opens on ? and closes on Escape", async ({ page, isMobile }) => {
+  test.skip(isMobile, "'?' is a desktop keyboard shortcut; touch devices have no physical/software key to press it");
+  // A fresh page load has no real focus target yet, which can make
+  // keyboard.press events unreliable; a body click establishes it, matching
+  // how a real user's first interaction would.
+  await page.locator("body").click();
   await page.keyboard.press("?");
   await expect(page.getByRole("heading", { name: "Keyboard shortcuts" })).toBeVisible();
   await page.keyboard.press("Escape");

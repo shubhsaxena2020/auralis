@@ -21,7 +21,13 @@ export function KeyboardShortcuts() {
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       const target = e.target as HTMLElement;
-      const typing = ["INPUT", "TEXTAREA"].includes(target.tagName) || target.isContentEditable;
+      // Any focused native interactive control gets first claim on Space/
+      // arrow keys (its own click/scroll behavior), not our global shortcuts.
+      const interactiveTags = ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"];
+      const interactiveRole = ["button", "link", "menuitem", "menu", "tab", "slider"].includes(
+        target.getAttribute("role") ?? ""
+      );
+      const typing = interactiveTags.includes(target.tagName) || interactiveRole || target.isContentEditable;
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();

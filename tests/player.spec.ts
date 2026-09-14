@@ -54,11 +54,18 @@ test("shuffle does not break track progression (regression)", async ({ page, isM
   await page.getByRole("button", { name: "Shuffle" }).click();
   await expect(page.getByRole("button", { name: "Shuffle" })).toHaveAttribute("aria-pressed", "true");
 
-  await page.getByRole("button", { name: "Next" }).click();
-  await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible();
+  const nowPlayingTitle = page.getByTestId("now-playing-title");
+  const titles = new Set<string>([(await nowPlayingTitle.textContent()) ?? ""]);
 
-  await page.getByRole("button", { name: "Next" }).click();
-  await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible();
+  for (let i = 0; i < 3; i++) {
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible();
+    titles.add((await nowPlayingTitle.textContent()) ?? "");
+  }
+
+  // Five distinct Focus-playlist tracks: real progression should visit more
+  // than just the starting track, proving next() didn't stall in place.
+  expect(titles.size).toBeGreaterThan(1);
 });
 
 test("repeat cycles through off, context, and one", async ({ page, isMobile }) => {

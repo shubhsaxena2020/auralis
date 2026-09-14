@@ -9,6 +9,12 @@ import { coverDataUri } from "@/lib/cover";
 
 export function PlayerEngine() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  // Tracks which track id the <audio> element's `src` actually corresponds
+  // to right now. Synthesis is async, so between selecting a track and its
+  // URL becoming ready, this stays behind currentTrackId — the play/pause
+  // effect uses that gap to avoid firing a stale play() at the old/empty
+  // source instead of racing the track-load effect for the same call.
+  const loadedTrackIdRef = useRef<string | null>(null);
   const currentTrackId = usePlayerStore((s) => s.currentTrackId);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const volume = usePlayerStore((s) => s.volume);
@@ -26,20 +32,33 @@ export function PlayerEngine() {
     if (!audioRef.current) audioRef.current = new Audio();
     const audio = audioRef.current;
     const onTimeUpdate = () => setProgress(audio.currentTime);
+    const restart = () => {
+      audio.currentTime = 0;
+      setProgress(0);
+      audio.play().catch(() => {
+        setError("Playback was blocked. Press play to start audio.");
+        setIsPlaying(false);
+      });
+    };
     const onEnded = () => {
       // Repeat-one restarts the same <audio> element directly: currentTrackId
       // and isPlaying are both unchanged, so nothing else would tell the
       // element to play again.
       if (usePlayerStore.getState().repeatMode === "one") {
-        audio.currentTime = 0;
-        setProgress(0);
-        audio.play().catch(() => {
-          setError("Playback was blocked. Press play to start audio.");
-          setIsPlaying(false);
-        });
+        restart();
         return;
       }
+      const trackIdBeforeAdvance = usePlayerStore.getState().currentTrackId;
       onTrackEnded();
+      const after = usePlayerStore.getState();
+      // Repeat-context with a single-track queue resolves back to the same
+      // id, so the currentTrackId effect below never reruns to restart it.
+      // Reaching the end with repeat off also leaves currentTrackId
+      // unchanged (the last track stays selected) but sets isPlaying false —
+      // that case must NOT restart, so both conditions are required.
+      if (after.currentTrackId === trackIdBeforeAdvance && after.isPlaying) {
+        restart();
+      }
     };
     audio.addEventListener("timeupdate", onTimeUpdate);
     audio.addEventListener("ended", onEnded);
@@ -56,6 +75,7 @@ export function PlayerEngine() {
     const track = getTrack(currentTrackId);
     if (!track) return;
     let cancelled = false;
+    loadedTrackIdRef.current = null;
     setDuration(track.duration);
     releaseUnusedTracks(trackCacheKey(track.id, track.duration));
     synthTrackUrl(track.id, track.duration)
@@ -63,6 +83,7 @@ export function PlayerEngine() {
         if (cancelled) return;
         audio.src = url;
         audio.currentTime = 0;
+        loadedTrackIdRef.current = track.id;
         pushRecentlyPlayed(track.id);
         // The user may have paused (or skipped away) while synthesis was
         // still rendering; only auto-play if we're still meant to be playing.
@@ -98,10 +119,18 @@ export function PlayerEngine() {
     const audio = audioRef.current;
     if (!audio || !currentTrackId) return;
     if (isPlaying) {
-      audio.play().catch(() => {
-        setError("Playback was blocked. Press play to start audio.");
-        setIsPlaying(false);
-      });
+      // While a newly-selected track is still being synthesized, its own
+      // load effect owns the first play() call (guarded on isPlaying at the
+      // moment the URL resolves). Calling play() here too — before src is
+      // even assigned — used to race that call and could pause a track that
+      // had only just started loading. This effect now only resumes a track
+      // that has already finished loading (e.g. a plain pause/resume toggle).
+      if (loadedTrackIdRef.current === currentTrackId) {
+        audio.play().catch(() => {
+          setError("Playback was blocked. Press play to start audio.");
+          setIsPlaying(false);
+        });
+      }
     } else {
       audio.pause();
     }

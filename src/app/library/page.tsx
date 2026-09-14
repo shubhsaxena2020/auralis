@@ -7,15 +7,22 @@ import { Heart, Plus, Search } from "lucide-react";
 import { albums, artists, playlists as demoPlaylists } from "@/lib/demo-data";
 import { coverDataUri } from "@/lib/cover";
 import { useLibraryStore } from "@/stores/library-store";
+import { useLibraryHydrated } from "@/lib/use-library-hydrated";
 
 type Filter = "all" | "playlists" | "artists" | "albums";
+
+const EMPTY: never[] = [];
 
 export default function LibraryPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
-  const userPlaylists = useLibraryStore((s) => s.userPlaylists);
-  const followedArtistIds = useLibraryStore((s) => s.followedArtistIds);
-  const savedAlbumIds = useLibraryStore((s) => s.savedAlbumIds);
+  const hydrated = useLibraryHydrated();
+  const userPlaylistsRaw = useLibraryStore((s) => s.userPlaylists);
+  const followedArtistIdsRaw = useLibraryStore((s) => s.followedArtistIds);
+  const savedAlbumIdsRaw = useLibraryStore((s) => s.savedAlbumIds);
+  const userPlaylists = hydrated ? userPlaylistsRaw : EMPTY;
+  const followedArtistIds = hydrated ? followedArtistIdsRaw : EMPTY;
+  const savedAlbumIds = hydrated ? savedAlbumIdsRaw : EMPTY;
   const createPlaylist = useLibraryStore((s) => s.createPlaylist);
 
   const items = useMemo(() => {

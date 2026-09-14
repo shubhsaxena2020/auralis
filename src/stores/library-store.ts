@@ -124,11 +124,27 @@ export const useLibraryStore = create<LibraryState>()(
         const persisted = (persistedState ?? {}) as Partial<LibraryState>;
         const asStringArray = (value: unknown): string[] =>
           Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
-        const isPlaylist = (value: unknown): value is Playlist =>
-          !!value &&
-          typeof value === "object" &&
-          typeof (value as Playlist).id === "string" &&
-          Array.isArray((value as Playlist).trackIds);
+        const asString = (value: unknown, fallback: string): string => (typeof value === "string" ? value : fallback);
+        // A playlist needs a real id and trackIds to be usable at all — those
+        // entries are dropped. Every other field (title, description,
+        // coverSeed, ...) is normalized to a safe default instead of being
+        // required, so a partially-written or stale record doesn't lose the
+        // user's actual tracks, and doesn't crash downstream consumers like
+        // cover.ts's hash(), which dereferences coverSeed.length.
+        const toPlaylist = (value: unknown): Playlist | null => {
+          if (!value || typeof value !== "object") return null;
+          const raw = value as Partial<Playlist>;
+          if (typeof raw.id !== "string" || !Array.isArray(raw.trackIds)) return null;
+          return {
+            id: raw.id,
+            title: asString(raw.title, "Untitled playlist"),
+            description: asString(raw.description, ""),
+            coverSeed: asString(raw.coverSeed, raw.id),
+            trackIds: raw.trackIds.filter((item): item is string => typeof item === "string"),
+            editable: raw.editable !== false,
+            ownerId: asString(raw.ownerId, "you"),
+          };
+        };
 
         return {
           ...currentState,
@@ -138,7 +154,7 @@ export const useLibraryStore = create<LibraryState>()(
           recentlyPlayed: asStringArray(persisted.recentlyPlayed),
           searchHistory: asStringArray(persisted.searchHistory),
           userPlaylists: Array.isArray(persisted.userPlaylists)
-            ? persisted.userPlaylists.filter(isPlaylist)
+            ? persisted.userPlaylists.map(toPlaylist).filter((p): p is Playlist => p !== null)
             : [],
         };
       },

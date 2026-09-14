@@ -54,7 +54,10 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
         else onPlay();
       }}
       onKeyDown={(e) => {
-        if (e.key !== "Enter") return;
+        if (e.key !== "Enter" && e.key !== " ") return;
+        // A real <button> activates on Space too; this row plays that role,
+        // and the global Space shortcut now deliberately defers to it.
+        e.preventDefault();
         if (isCurrent) togglePlay();
         else onPlay();
       }}

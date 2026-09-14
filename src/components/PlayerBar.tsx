@@ -70,7 +70,9 @@ export function PlayerBar() {
             <>
               <Image src={coverDataUri(album.coverSeed)} alt="" width={56} height={56} className="rounded-[6px]" unoptimized />
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-[var(--text-primary)]">{track.title}</p>
+                <p data-testid="now-playing-title" className="truncate text-sm font-medium text-[var(--text-primary)]">
+                  {track.title}
+                </p>
                 <p className="truncate text-xs text-[var(--text-secondary)]">{artist?.name}</p>
               </div>
               <button
