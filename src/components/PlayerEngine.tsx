@@ -15,6 +15,12 @@ export function PlayerEngine() {
   // effect uses that gap to avoid firing a stale play() at the old/empty
   // source instead of racing the track-load effect for the same call.
   const loadedTrackIdRef = useRef<string | null>(null);
+  // Bumped every time a new track starts loading. Every play() attempt
+  // captures the generation it belongs to; if a *newer* attempt has already
+  // started by the time an old one's promise settles, the old one's
+  // rejection is stale and must not touch global state (it would otherwise
+  // pause a track that has since started playing correctly).
+  const generationRef = useRef(0);
   const currentTrackId = usePlayerStore((s) => s.currentTrackId);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const volume = usePlayerStore((s) => s.volume);
@@ -35,7 +41,9 @@ export function PlayerEngine() {
     const restart = () => {
       audio.currentTime = 0;
       setProgress(0);
+      const myGen = generationRef.current;
       audio.play().catch(() => {
+        if (generationRef.current !== myGen) return;
         setError("Playback was blocked. Press play to start audio.");
         setIsPlaying(false);
       });
@@ -76,6 +84,7 @@ export function PlayerEngine() {
     if (!track) return;
     let cancelled = false;
     loadedTrackIdRef.current = null;
+    const myGen = ++generationRef.current;
     setDuration(track.duration);
     releaseUnusedTracks(trackCacheKey(track.id, track.duration));
     synthTrackUrl(track.id, track.duration)
@@ -89,6 +98,7 @@ export function PlayerEngine() {
         // still rendering; only auto-play if we're still meant to be playing.
         if (usePlayerStore.getState().isPlaying) {
           audio.play().catch(() => {
+            if (generationRef.current !== myGen) return;
             setError("Playback was blocked. Press play to start audio.");
             setIsPlaying(false);
           });
@@ -126,7 +136,9 @@ export function PlayerEngine() {
       // had only just started loading. This effect now only resumes a track
       // that has already finished loading (e.g. a plain pause/resume toggle).
       if (loadedTrackIdRef.current === currentTrackId) {
+        const myGen = generationRef.current;
         audio.play().catch(() => {
+          if (generationRef.current !== myGen) return;
           setError("Playback was blocked. Press play to start audio.");
           setIsPlaying(false);
         });
