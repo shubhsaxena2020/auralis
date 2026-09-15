@@ -1,8 +1,9 @@
 import type { Album, Artist, Category, Playlist, Track } from "./types";
+import { realArtists, realAlbums, realTracks, referenceLikedSongsPlaylist } from "./real-tracks";
 
 // Original fictional catalog. No real artist, album, or track names are used.
 
-export const artists: Artist[] = [
+const demoArtists: Artist[] = [
   { id: "ar1", name: "Marlow Vance", genre: "Indie Folk", coverSeed: "artist-marlow", bio: "Marlow Vance writes quiet, string-led songs recorded mostly in a converted barn upstate. Three albums in, the songwriting keeps getting sparser and better." },
   { id: "ar2", name: "Nine Rivers", genre: "Electronic", coverSeed: "artist-nine-rivers", bio: "A studio project built around modular synths and long-form builds. Nine Rivers records tend to reward headphones and patience." },
   { id: "ar3", name: "Coral Static", genre: "Dream Pop", coverSeed: "artist-coral-static", bio: "Coral Static layers reverb-drenched guitars over motorik drums. Their live shows are notoriously loud." },
@@ -14,18 +15,21 @@ export const artists: Artist[] = [
 ];
 
 function tracksForAlbum(albumId: string, artistId: string, titles: string[], baseDur: number): Track[] {
-  return titles.map((title, i) => ({
-    id: `${albumId}-t${i + 1}`,
-    title,
-    artistId,
-    albumId,
-    duration: baseDur + ((i * 17) % 60) - 20,
-    trackNumber: i + 1,
-    src: "",
-  }));
+  return titles.map((title, i) => {
+    const id = `${albumId}-t${i + 1}`;
+    return {
+      id,
+      title,
+      artistId,
+      albumId,
+      duration: baseDur + ((i * 17) % 60) - 20,
+      trackNumber: i + 1,
+      source: { provider: "demo", id, verified: true },
+    };
+  });
 }
 
-export const albums: Album[] = [
+const demoAlbums: Album[] = [
   { id: "al1", title: "Low Water", artistId: "ar1", year: 2024, coverSeed: "album-low-water", trackIds: [] },
   { id: "al2", title: "Wire & Bone", artistId: "ar1", year: 2022, coverSeed: "album-wire-bone", trackIds: [] },
   { id: "al3", title: "Cascade Theory", artistId: "ar2", year: 2025, coverSeed: "album-cascade-theory", trackIds: [] },
@@ -49,13 +53,13 @@ const albumTrackTitles: Record<string, string[]> = {
   al9: ["Nightdrive Forever", "Neon Coast", "Rearview", "Static Horizon", "Last Exit"],
 };
 
-export const tracks: Track[] = albums.flatMap((a) => {
+const demoTracks: Track[] = demoAlbums.flatMap((a) => {
   const list = tracksForAlbum(a.id, a.artistId, albumTrackTitles[a.id], 195);
   a.trackIds = list.map((t) => t.id);
   return list;
 });
 
-export const playlists: Playlist[] = [
+const demoPlaylists: Playlist[] = [
   { id: "pl1", title: "Focus", description: "Steady, low-key tracks for deep work.", coverSeed: "pl-focus", trackIds: ["al1-t1", "al3-t3", "al4-t4", "al2-t3", "al9-t3"] },
   { id: "pl2", title: "Workout", description: "Higher-tempo tracks to keep moving.", coverSeed: "pl-workout", trackIds: ["al9-t1", "al7-t1", "al6-t1", "al5-t1", "al8-t2"] },
   { id: "pl3", title: "Chill", description: "Wind down with these.", coverSeed: "pl-chill", trackIds: ["al4-t1", "al1-t5", "al3-t4", "al2-t4"] },
@@ -64,6 +68,11 @@ export const playlists: Playlist[] = [
   { id: "pl6", title: "90s Throwback", description: "Guitar music that sounds like it, anyway.", coverSeed: "pl-throwback", trackIds: ["al7-t1", "al7-t2", "al7-t3", "al7-t4"] },
   { id: "pl7", title: "Bhojpuri Roots", description: "Ishaan Bhatt's folk revival.", coverSeed: "pl-bhojpuri", trackIds: ["al8-t1", "al8-t2", "al8-t3", "al8-t4"] },
 ];
+
+export const artists: Artist[] = [...demoArtists, ...realArtists];
+export const albums: Album[] = [...demoAlbums, ...realAlbums];
+export const tracks: Track[] = [...demoTracks, ...realTracks];
+export const playlists: Playlist[] = [...demoPlaylists, referenceLikedSongsPlaylist];
 
 export const categories: Category[] = [
   { id: "cat1", title: "Focus", coverSeed: "cat-focus", playlistIds: ["pl1"] },

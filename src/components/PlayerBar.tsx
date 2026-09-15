@@ -20,6 +20,7 @@ import { usePlayerStore } from "@/stores/player-store";
 import { useLibraryStore } from "@/stores/library-store";
 import { getAlbum, getArtist, getTrack } from "@/lib/demo-data";
 import { coverDataUri } from "@/lib/cover";
+import { CAPABILITIES } from "@/lib/types";
 
 function formatTime(sec: number) {
   if (!Number.isFinite(sec)) return "0:00";
@@ -56,6 +57,7 @@ export function PlayerBar() {
   const track = currentTrackId ? getTrack(currentTrackId) : null;
   const artist = track ? getArtist(track.artistId) : null;
   const album = track ? getAlbum(track.albumId) : null;
+  const caps = CAPABILITIES[track?.source.provider ?? "demo"];
   const VolumeIcon = muted || volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2;
   const RepeatIcon = repeatMode === "one" ? Repeat1 : Repeat;
 
@@ -149,19 +151,23 @@ export function PlayerBar() {
           >
             <ListMusic size={18} />
           </button>
-          <button type="button" aria-label={muted ? "Unmute" : "Mute"} onClick={toggleMute} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-            <VolumeIcon size={18} />
-          </button>
-          <input
-            type="range"
-            aria-label="Volume"
-            min={0}
-            max={1}
-            step={0.01}
-            value={muted ? 0 : volume}
-            onChange={(e) => setVolume(Number(e.target.value))}
-            className="h-1 w-24 cursor-pointer accent-[var(--accent)]"
-          />
+          {caps.canSetVolume && (
+            <>
+              <button type="button" aria-label={muted ? "Unmute" : "Mute"} onClick={toggleMute} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                <VolumeIcon size={18} />
+              </button>
+              <input
+                type="range"
+                aria-label="Volume"
+                min={0}
+                max={1}
+                step={0.01}
+                value={muted ? 0 : volume}
+                onChange={(e) => setVolume(Number(e.target.value))}
+                className="h-1 w-24 cursor-pointer accent-[var(--accent)]"
+              />
+            </>
+          )}
           <button type="button" aria-label="Expand now playing" onClick={() => setNowPlayingOpen(true)} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
             <Maximize2 size={18} />
           </button>

@@ -1,8 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Playlist } from "@/lib/types";
+import { REFERENCE_LIKED_TRACK_IDS } from "@/lib/real-tracks";
 
 type LibraryState = {
+  hasSeededReferenceLikes: boolean;
   likedTrackIds: string[];
   savedAlbumIds: string[];
   followedArtistIds: string[];
@@ -32,6 +34,7 @@ type LibraryState = {
 export const useLibraryStore = create<LibraryState>()(
   persist(
     (set, get) => ({
+      hasSeededReferenceLikes: false,
       likedTrackIds: [],
       savedAlbumIds: [],
       followedArtistIds: [],
@@ -146,9 +149,20 @@ export const useLibraryStore = create<LibraryState>()(
           };
         };
 
+        // One-time seed: pre-populate the Reference Liked Songs showcase
+        // tracks into Liked Songs on a visitor's very first load only. The
+        // flag (itself persisted) guarantees this never re-adds a track the
+        // user has since unliked.
+        const alreadySeeded = (persisted as { hasSeededReferenceLikes?: unknown }).hasSeededReferenceLikes === true;
+        const likedTrackIds = asStringArray(persisted.likedTrackIds);
+        const seededLikedTrackIds = alreadySeeded
+          ? likedTrackIds
+          : [...REFERENCE_LIKED_TRACK_IDS, ...likedTrackIds.filter((id) => !REFERENCE_LIKED_TRACK_IDS.includes(id))];
+
         return {
           ...currentState,
-          likedTrackIds: asStringArray(persisted.likedTrackIds),
+          hasSeededReferenceLikes: true,
+          likedTrackIds: seededLikedTrackIds,
           savedAlbumIds: asStringArray(persisted.savedAlbumIds),
           followedArtistIds: asStringArray(persisted.followedArtistIds),
           recentlyPlayed: asStringArray(persisted.recentlyPlayed),

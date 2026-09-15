@@ -44,32 +44,37 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
   const artist = getArtist(track.artistId);
   const album = getAlbum(track.albumId);
   const isCurrent = currentTrackId === track.id;
+  const playable = track.source.verified;
 
   return (
     <div
       role="button"
-      tabIndex={0}
+      aria-disabled={!playable}
+      tabIndex={playable ? 0 : -1}
       onClick={() => {
+        if (!playable) return;
         if (isCurrent) togglePlay();
         else onPlay();
       }}
       onKeyDown={(e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
+        if (!playable || (e.key !== "Enter" && e.key !== " ")) return;
         // A real <button> activates on Space too; this row plays that role,
         // and the global Space shortcut now deliberately defers to it.
         e.preventDefault();
         if (isCurrent) togglePlay();
         else onPlay();
       }}
-      className={`group grid grid-cols-[24px_1fr_auto_auto] items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2 sm:grid-cols-[24px_40px_1fr_auto_auto] ${
-        isCurrent ? "bg-[var(--surface-elevated)]" : "hover:bg-[var(--surface-elevated)]"
-      }`}
+      className={`group grid grid-cols-[24px_1fr_auto_auto] items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2 ${
+        track.dateAdded ? "sm:grid-cols-[24px_40px_1fr_auto_auto_auto]" : "sm:grid-cols-[24px_40px_1fr_auto_auto]"
+      } ${isCurrent ? "bg-[var(--surface-elevated)]" : playable ? "hover:bg-[var(--surface-elevated)]" : "opacity-50"}`}
     >
       <div className="flex w-6 items-center justify-center text-sm text-[var(--text-muted)]">
         <span className="group-hover:hidden">{isCurrent && isPlaying ? "♪" : index + 1}</span>
-        <span className="hidden group-hover:block">
-          {isCurrent && isPlaying ? <Pause size={14} /> : <Play size={14} />}
-        </span>
+        {playable && (
+          <span className="hidden group-hover:block">
+            {isCurrent && isPlaying ? <Pause size={14} /> : <Play size={14} />}
+          </span>
+        )}
       </div>
       <div className="hidden h-10 w-10 shrink-0 overflow-hidden rounded-[4px] sm:block">
         <Image src={coverDataUri(album?.coverSeed ?? track.id)} alt="" width={40} height={40} unoptimized />
@@ -77,12 +82,24 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
       <div className="min-w-0">
         <p className={`truncate text-sm font-medium ${isCurrent ? "text-[var(--accent)]" : "text-[var(--text-primary)]"}`}>
           {track.title}
+          {track.source.provider === "youtube" && playable && (
+            <span className="ml-2 rounded-[4px] bg-[var(--surface-elevated)] px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+              YouTube
+            </span>
+          )}
         </p>
         <p className="truncate text-xs text-[var(--text-secondary)]">
-          {artist?.name}
-          {showAlbum && album ? ` · ${album.title}` : ""}
+          {playable ? (
+            <>
+              {artist?.name}
+              {showAlbum && album ? ` · ${album.title}` : ""}
+            </>
+          ) : (
+            "Source not matched yet"
+          )}
         </p>
       </div>
+      {track.dateAdded && <span className="hidden truncate text-xs text-[var(--text-secondary)] sm:block">{track.dateAdded}</span>}
       <button
         type="button"
         aria-label={isLiked ? "Unlike" : "Like"}

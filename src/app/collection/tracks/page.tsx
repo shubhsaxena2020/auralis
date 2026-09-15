@@ -45,6 +45,16 @@ export default function LikedSongsPage() {
           </button>
         </div>
       )}
+      {trackList.length > 0 && (
+        <div className="hidden grid-cols-[24px_40px_1fr_auto_auto_auto] items-center gap-3 border-b border-[var(--border)] px-2 pb-2 text-xs font-medium uppercase tracking-wide text-[var(--text-muted)] sm:grid">
+          <span>#</span>
+          <span />
+          <span>Title</span>
+          <span>Date added</span>
+          <span />
+          <span>Duration</span>
+        </div>
+      )}
       <div className="flex flex-col">
         {trackList.length === 0 && <p className="text-[var(--text-secondary)]">Songs you like will appear here.</p>}
         {trackList.map((t, i) => (

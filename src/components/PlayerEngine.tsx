@@ -32,7 +32,17 @@ export function PlayerEngine() {
   const setError = usePlayerStore((s) => s.setError);
   const clearSeekRequest = usePlayerStore((s) => s.clearSeekRequest);
   const onTrackEnded = usePlayerStore((s) => s.onTrackEnded);
+  const setNowPlayingOpen = usePlayerStore((s) => s.setNowPlayingOpen);
   const pushRecentlyPlayed = useLibraryStore((s) => s.pushRecentlyPlayed);
+
+  // A YouTube track requires a genuinely visible player — the Now Playing
+  // panel is where it lives, so it must open automatically rather than
+  // silently trying to play a hidden/nonexistent embed.
+  useEffect(() => {
+    if (!currentTrackId) return;
+    const track = getTrack(currentTrackId);
+    if (track?.source.provider === "youtube") setNowPlayingOpen(true);
+  }, [currentTrackId, setNowPlayingOpen]);
 
   useEffect(() => {
     if (!audioRef.current) audioRef.current = new Audio();
@@ -82,6 +92,14 @@ export function PlayerEngine() {
     if (!audio || !currentTrackId) return;
     const track = getTrack(currentTrackId);
     if (!track) return;
+    if (track.source.provider !== "demo") {
+      // A non-demo track (e.g. YouTube) is active — this engine's <audio>
+      // element must stay silent. YouTubePlayer.tsx drives playback instead;
+      // exactly one of the two is ever the active sound source.
+      audio.pause();
+      loadedTrackIdRef.current = null;
+      return;
+    }
     let cancelled = false;
     loadedTrackIdRef.current = null;
     const myGen = ++generationRef.current;
@@ -128,6 +146,10 @@ export function PlayerEngine() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !currentTrackId) return;
+    if (getTrack(currentTrackId)?.source.provider !== "demo") {
+      audio.pause();
+      return;
+    }
     if (isPlaying) {
       // While a newly-selected track is still being synthesized, its own
       // load effect owns the first play() call (guarded on isPlaying at the
@@ -157,9 +179,10 @@ export function PlayerEngine() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || seekRequest === null) return;
+    if (currentTrackId && getTrack(currentTrackId)?.source.provider !== "demo") return;
     audio.currentTime = seekRequest;
     clearSeekRequest();
-  }, [seekRequest, clearSeekRequest]);
+  }, [seekRequest, clearSeekRequest, currentTrackId]);
 
   useEffect(() => {
     if (!("mediaSession" in navigator)) return;
