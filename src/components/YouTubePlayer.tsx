@@ -51,7 +51,19 @@ export function YouTubePlayer({ videoId }: { videoId: string }) {
             // 0 = ended, 1 = playing, 2 = paused
             if (e.data === 1) setIsPlaying(true);
             else if (e.data === 2) setIsPlaying(false);
-            else if (e.data === 0) onTrackEnded();
+            else if (e.data === 0) {
+              const trackIdBeforeAdvance = usePlayerStore.getState().currentTrackId;
+              onTrackEnded();
+              const after = usePlayerStore.getState();
+              // Repeat-context (or repeat-one, though that's also handled
+              // below) with a single-track queue resolves back to the same
+              // id — the videoId effect never reruns, so nothing else would
+              // tell this same player to play again.
+              if (after.currentTrackId === trackIdBeforeAdvance && after.isPlaying) {
+                playerRef.current?.seekTo(0, true);
+                playerRef.current?.playVideo();
+              }
+            }
           },
           onError: () => {
             if (generationRef.current !== myGen) return;
@@ -60,10 +72,21 @@ export function YouTubePlayer({ videoId }: { videoId: string }) {
           },
         },
       });
+    }).catch(() => {
+      if (cancelled || generationRef.current !== myGen) return;
+      setError("This source can't be played here. Try another track, or open it on YouTube.");
+      setIsPlaying(false);
     });
 
     return () => {
       cancelled = true;
+      // Bump the generation *before* destroying so any YouTube callback
+      // already queued (onReady/onStateChange/onError firing after this
+      // component has unmounted) fails the `generationRef.current !== myGen`
+      // check instead of writing to the shared store on a dead player.
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- generationRef is a plain counter, not a DOM node ref; this pattern is intentional and safe.
+      generationRef.current++;
+      readyRef.current = false;
       playerRef.current?.destroy();
       playerRef.current = null;
     };

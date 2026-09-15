@@ -95,9 +95,14 @@ export function PlayerEngine() {
     if (track.source.provider !== "demo") {
       // A non-demo track (e.g. YouTube) is active — this engine's <audio>
       // element must stay silent. YouTubePlayer.tsx drives playback instead;
-      // exactly one of the two is ever the active sound source.
+      // exactly one of the two is ever the active sound source. Bumping the
+      // generation here too invalidates any demo play() promise still
+      // pending from before this switch — otherwise its eventual rejection
+      // would still match the "current" generation and could flip the
+      // store's isPlaying back to false after YouTube has already started.
       audio.pause();
       loadedTrackIdRef.current = null;
+      generationRef.current++;
       return;
     }
     let cancelled = false;
