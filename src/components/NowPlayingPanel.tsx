@@ -24,6 +24,7 @@ import { getAlbum, getArtist, getTrack } from "@/lib/demo-data";
 import { coverDataUri } from "@/lib/cover";
 import { CAPABILITIES } from "@/lib/types";
 import { YouTubePlayer } from "./YouTubePlayer";
+import { useIsDesktop } from "@/lib/use-is-desktop";
 
 function formatTime(sec: number) {
   if (!Number.isFinite(sec)) return "0:00";
@@ -262,8 +263,9 @@ export function NowPlayingPanel() {
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const setIsPlaying = usePlayerStore((s) => s.setIsPlaying);
 
-  const showDesktop = open || queueOpen;
+  const showPanel = open || queueOpen;
   const desktopTab: "playing" | "queue" = open ? "playing" : "queue";
+  const isDesktop = useIsDesktop();
 
   const close = () => {
     // Closing this panel would hide a YouTube embed while it's still
@@ -275,72 +277,69 @@ export function NowPlayingPanel() {
     setQueueOpen(false);
   };
 
-  return (
-    <>
-      {/* Desktop docked panel */}
-      {showDesktop && (
-        <aside className="hidden w-[360px] shrink-0 flex-col border-l border-[var(--border)] bg-[var(--bg)] md:flex" aria-label="Now playing panel">
-          <div className="flex items-center justify-between p-4">
-            <div className="flex gap-1 rounded-full bg-[var(--surface)] p-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(true);
-                  setQueueOpen(false);
-                }}
-                className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "playing" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
-              >
-                Now Playing
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setQueueOpen(true);
-                  setOpen(false);
-                }}
-                className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "queue" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
-              >
-                Queue
-              </button>
-            </div>
-            <button type="button" aria-label="Close panel" onClick={close} className="-m-2 p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-              <X size={18} />
-            </button>
-          </div>
-          {desktopTab === "playing" ? <NowPlayingContent /> : <QueueList />}
-        </aside>
-      )}
+  if (!showPanel) return null;
 
-      {/* Mobile full-screen sheet. Driven by the same open/queueOpen flags as
-          the desktop panel (mutually exclusive at the store level) so it
-          stays reachable — and on the right tab — even after a resize. */}
-      {(open || queueOpen) && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-[var(--bg)] md:hidden">
-          <div className="flex items-center justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))]">
-            <button type="button" aria-label="Close now playing" onClick={close} className="-m-2 p-2 text-[var(--text-primary)]">
-              <ChevronDown size={26} />
-            </button>
-            <div className="flex gap-1 rounded-full bg-[var(--surface)] p-1">
-              <button
-                type="button"
-                onClick={() => setOpen(true)}
-                className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "playing" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
-              >
-                Now Playing
-              </button>
-              <button
-                type="button"
-                onClick={() => setQueueOpen(true)}
-                className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "queue" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
-              >
-                Queue
-              </button>
-            </div>
-            <span className="w-[26px]" />
-          </div>
-          {desktopTab === "playing" ? <NowPlayingContent /> : <QueueList />}
+  // Exactly one of these two layouts is ever mounted — not just visually
+  // hidden via CSS — so there is exactly one NowPlayingContent, and
+  // therefore exactly one YouTubePlayer/YT.Player, at a time. Two
+  // CSS-hidden copies used to both construct a real YT.Player and both
+  // receive playVideo(), which could produce duplicate audio.
+  return isDesktop ? (
+    <aside className="flex w-[360px] shrink-0 flex-col border-l border-[var(--border)] bg-[var(--bg)]" aria-label="Now playing panel">
+      <div className="flex items-center justify-between p-4">
+        <div className="flex gap-1 rounded-full bg-[var(--surface)] p-1">
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(true);
+              setQueueOpen(false);
+            }}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "playing" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
+          >
+            Now Playing
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setQueueOpen(true);
+              setOpen(false);
+            }}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "queue" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
+          >
+            Queue
+          </button>
         </div>
-      )}
-    </>
+        <button type="button" aria-label="Close panel" onClick={close} className="-m-2 p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          <X size={18} />
+        </button>
+      </div>
+      {desktopTab === "playing" ? <NowPlayingContent /> : <QueueList />}
+    </aside>
+  ) : (
+    <div className="fixed inset-0 z-40 flex flex-col bg-[var(--bg)]">
+      <div className="flex items-center justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))]">
+        <button type="button" aria-label="Close now playing" onClick={close} className="-m-2 p-2 text-[var(--text-primary)]">
+          <ChevronDown size={26} />
+        </button>
+        <div className="flex gap-1 rounded-full bg-[var(--surface)] p-1">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "playing" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
+          >
+            Now Playing
+          </button>
+          <button
+            type="button"
+            onClick={() => setQueueOpen(true)}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${desktopTab === "queue" ? "bg-[var(--surface-elevated)] text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
+          >
+            Queue
+          </button>
+        </div>
+        <span className="w-[26px]" />
+      </div>
+      {desktopTab === "playing" ? <NowPlayingContent /> : <QueueList />}
+    </div>
   );
 }
