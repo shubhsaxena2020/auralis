@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Playlist } from "@/lib/types";
-import { REFERENCE_LIKED_TRACK_IDS } from "@/lib/real-tracks";
+import { P4B_VERIFIED_TRACK_IDS, REFERENCE_LIKED_TRACK_IDS } from "@/lib/real-tracks";
 
 type LibraryState = {
   catalogSeedVersion: number;
@@ -35,7 +35,7 @@ type LibraryState = {
 };
 
 const CATALOG_SEED_VERSION = 1;
-const LIKED_SEED_VERSION = 1;
+const LIKED_SEED_VERSION = 2;
 
 // Versioned seed migrations are append-only. To introduce more default
 // catalog membership or default-liked tracks, bump the matching version and
@@ -43,7 +43,10 @@ const LIKED_SEED_VERSION = 1;
 // than the user's stored version, then deduplicate, so a track removed from
 // the user's library is never re-added by a later render or reload.
 const CATALOG_SEED_IDS_BY_VERSION: Record<number, string[]> = { 1: [] };
-const LIKED_SEED_IDS_BY_VERSION: Record<number, string[]> = { 1: REFERENCE_LIKED_TRACK_IDS };
+const LIKED_SEED_IDS_BY_VERSION: Record<number, string[]> = {
+  1: REFERENCE_LIKED_TRACK_IDS,
+  2: P4B_VERIFIED_TRACK_IDS,
+};
 let persistMigratedState: ((state: Partial<LibraryState>) => void) | null = null;
 
 function applySeedMigrations(
@@ -203,7 +206,9 @@ export const useLibraryStore = create<LibraryState>()(
 
         const legacyLikedSeeded = (persisted as { hasSeededReferenceLikes?: unknown }).hasSeededReferenceLikes === true;
         const storedCatalogVersion = asVersion(persisted.catalogSeedVersion, 0);
-        const storedLikedVersion = asVersion(persisted.likedSeedVersion, legacyLikedSeeded ? LIKED_SEED_VERSION : 0);
+        // The legacy boolean only recorded the original seed (version 1), so
+        // legacy users still need to receive later append-only seed versions.
+        const storedLikedVersion = asVersion(persisted.likedSeedVersion, legacyLikedSeeded ? 1 : 0);
         const catalogTrackIds = applySeedMigrations(asStringArray(persisted.catalogTrackIds), storedCatalogVersion, CATALOG_SEED_VERSION, CATALOG_SEED_IDS_BY_VERSION);
         const likedTrackIds = applySeedMigrations(asStringArray(persisted.likedTrackIds), storedLikedVersion, LIKED_SEED_VERSION, LIKED_SEED_IDS_BY_VERSION);
         const recentlyPlayed = asStringArray(persisted.recentlyPlayed);
@@ -229,7 +234,7 @@ export const useLibraryStore = create<LibraryState>()(
       // the old JSON by itself. A no-op state write commits the coerced,
       // version-bumped snapshot so an unlike after migration stays unliked.
       onRehydrateStorage: () => (state) => {
-        if (state) persistMigratedState?.({ catalogSeedVersion: state.catalogSeedVersion });
+        if (state) persistMigratedState?.({ catalogSeedVersion: state.catalogSeedVersion, likedSeedVersion: state.likedSeedVersion });
       },
     }
   )

@@ -1,0 +1,1068 @@
+[
+  {
+    "row": 11,
+    "title": "Get High",
+    "artists": [
+      "Narek"
+    ],
+    "album": "Get High",
+    "durationSeconds": 231,
+    "dateAdded": "1 week ago",
+    "sourceStatus": "unresolved",
+    "youtubeId": null,
+    "channelName": null,
+    "verificationNotes": "Searched YouTube specifically for Get High by Narek. The only direct artist-channel result found was https://www.youtube.com/watch?v=YSzfzDcmS04; its oEmbed metadata (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=YSzfzDcmS04&format=json) says title=Get High (Remix), author=NareK - Topic. Amazon Music lists the non-remix track Get High by Narek at 3:52 (https://music.amazon.com/tracks/B0GTWL5CSS), but no exact YouTube upload was found. The remix is a distinct version, so it was rejected rather than substituted."
+  },
+  {
+    "row": 12,
+    "title": "MONTAGEM ROOMLOST - Slowed",
+    "artists": [
+      "LXSTFFACE"
+    ],
+    "album": "MONTAGEM ROOMLOST",
+    "durationSeconds": 72,
+    "dateAdded": "1 week ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "WndLxFwK1N4",
+    "channelName": "LXSTFFACE - Topic",
+    "verificationNotes": "YouTube search returned the exact title on the LXSTFFACE artist feed at 1:13; the release metadata lists this version at 1:12 (https://open.spotify.com/intl-fr/album/6Cg2WeYJXNzdyoNBc6MGGU). oEmbed confirms title=MONTAGEM ROOMLOST (Slowed) and author=LXSTFFACE - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=WndLxFwK1N4&format=json). The exact source was not promoted to verified because the available browser embed check could not reach playback and returned YouTube Error 153."
+  },
+  {
+    "row": 13,
+    "title": "Hard efect center",
+    "artists": [
+      "Onogaganmue"
+    ],
+    "album": "Hard efect center",
+    "durationSeconds": 92,
+    "dateAdded": "2 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "ntmJroi_R3A",
+    "channelName": "Onogaganmue - Topic",
+    "verificationNotes": "The visible artist spelling Onaganganmue is corrected to Onogaganmue because the exact-title YouTube Topic result and independent catalog metadata agree on Onogaganmue and 1:33: https://music.amazon.com/albums/B0FJRXZZQM and https://tunebat.com/Info/Hard-efect-center-Onogaganmue/5P9t8d4cBlHFm0eh4T3h1k. oEmbed confirms title=Hard efect center and author=Onogaganmue - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ntmJroi_R3A&format=json). Browser playback was not successfully confirmed because the available embed check returned YouTube Error 153."
+  },
+  {
+    "row": 14,
+    "title": "EXTINCTIO - SLOWED & REVERBED",
+    "artists": [
+      "NEOVERS",
+      "DJ Zarek"
+    ],
+    "album": "EXTINCTIO",
+    "durationSeconds": 106,
+    "dateAdded": "2 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "hPu5OxX4Svo",
+    "channelName": "NEOVERS - Topic",
+    "verificationNotes": "YouTube's official auto-generated result matches the exact title, both artists, and 1:46 duration; its description credits Enarma Records and the EXTINCTIO release: https://www.youtube.com/watch?v=hPu5OxX4Svo. oEmbed confirms title=EXTINCTIO - SLOWED & REVERBED and author=NEOVERS - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=hPu5OxX4Svo&format=json). The browser embed test reached the player but then returned YouTube Error 153, so embeddability is not fully verified here."
+  },
+  {
+    "row": 15,
+    "title": "crush",
+    "artists": [
+      "2hollis"
+    ],
+    "album": "boy",
+    "durationSeconds": 146,
+    "dateAdded": "2 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "bx5vUFzN4a8",
+    "channelName": "2hollis",
+    "verificationNotes": "YouTube search found the official artist upload 2hollis - crush (official audio) at 2:27, within one second of the catalog duration; the track is documented as 2:26 on boy by 2hollis (https://2hollis.fandom.com/wiki/Crush and https://open.spotify.com/embed/artist/72NhFAGG5Pt91VbheJeEPG). oEmbed confirms title=2hollis - crush (official audio) and author=2hollis (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=bx5vUFzN4a8&format=json). The browser embed test returned YouTube Error 153 before playback, so this remains a candidate."
+  },
+  {
+    "row": 16,
+    "title": "SUPERSÓNICO (Slowed)",
+    "artists": [
+      "-Prey",
+      "ZMAJOR"
+    ],
+    "album": "SUPERSÓNICO",
+    "durationSeconds": 102,
+    "dateAdded": "2 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "bSx17TdgEPY",
+    "channelName": "-Prey - Topic",
+    "verificationNotes": "The YouTube Topic upload matches the exact slowed version and both credited artists; oEmbed confirms title=SUPERSÓNICO (Slowed) and author=-Prey - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=bSx17TdgEPY&format=json). Beatport independently lists SUPERSÓNICO (Slowed) by -Prey and ZMAJOR (https://www.beatport.com/artist/zmajor/1210071/tracks); YouTube search shows 1:43 versus the catalog's 1:42. A successful playable embed state could not be confirmed because the available browser embed surface returned Error 153."
+  },
+  {
+    "row": 17,
+    "title": "Love Story - Piano Version",
+    "artists": [
+      "Pianaura"
+    ],
+    "album": "Love Story (Piano Version)",
+    "durationSeconds": 131,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "qSBHdWL8ZrM",
+    "channelName": "Pianaura",
+    "verificationNotes": "Research corrects the visible artist spelling Pianura to Pianaura: Spotify, Apple Music, Qobuz, and Last.fm identify Pianaura's Love Story - Piano Version at 2:11 (for example https://open.spotify.com/intl-id/album/0pFGRmBlUR5iFbtdJsj3MA and https://www.qobuz.com/dk-en/album/love-story-pianaura/qoas57vv9c4ha). The closest artist-owned YouTube upload found is https://www.youtube.com/watch?v=qSBHdWL8ZrM; oEmbed identifies it as Indila - Love Story (Piano Cover by Pianaura), author=Pianaura (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=qSBHdWL8ZrM&format=json), but it is 2:04 and is titled Piano Cover rather than Piano Version. It is retained only as a plausible candidate, not an exact verified substitution."
+  },
+  {
+    "row": 18,
+    "title": "MONTAGEM TENTANA",
+    "artists": [
+      "OTVphonk",
+      "ZERTAL"
+    ],
+    "album": "MONTAGEM TENTANA",
+    "durationSeconds": 62,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "lTYeOOa2Atk",
+    "channelName": "OTVphonk - Topic",
+    "verificationNotes": "YouTube search found the exact base track on the OTVphonk Topic feed at 1:03; independent release metadata gives the catalog duration 1:02 and the same artists/title (https://songdata.io/track/3wYxpodwCnArzQbhIMc50E/MONTAGEM-TENTANA-by-OTVphonk-ZERTAL). oEmbed confirms title=MONTAGEM TENTANA and author=OTVphonk - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=lTYeOOa2Atk&format=json). Playback could not be fully validated because the available browser embed check returned Error 153."
+  },
+  {
+    "row": 19,
+    "title": "JESTER FUNK",
+    "artists": [
+      "bear bear & friends",
+      "Gill Chang"
+    ],
+    "album": "JESTER FUNK",
+    "durationSeconds": 59,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "bvHUA_vJzsw",
+    "channelName": "Tribal Trap",
+    "verificationNotes": "The exact base recording is listed by Spotify at 0:59 for bear bear & friends and Gill Chang (https://open.spotify.com/embed/artist/03LOHqNsgWbNWqz9Ant9eK). YouTube search found the label-channel upload https://www.youtube.com/watch?v=bvHUA_vJzsw at 1:00 with both artists in the title; oEmbed confirms the label author Tribal Trap and title bear bear & friends, Gill Chang - JESTER FUNK [Brazilian Phonk] (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=bvHUA_vJzsw&format=json). The exact playable embed state was not confirmed because the available browser surface returned Error 153."
+  },
+  {
+    "row": 20,
+    "title": "MTG DIABÓLICA",
+    "artists": [
+      "DJ SXD",
+      "notdjfake"
+    ],
+    "album": "MTG DIABÓLICA",
+    "durationSeconds": 102,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "aYE63q-XGe0",
+    "channelName": "DJ SXD - Topic",
+    "verificationNotes": "YouTube search found the exact title on DJ SXD's Topic channel at 1:43; the catalog/release listing gives 1:42 and both artists (https://open.spotify.com/embed/playlist/5tAV8jPtthV22S8Nr5fxQz). oEmbed confirms title=MTG DIABÓLICA and author=DJ SXD - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=aYE63q-XGe0&format=json). Embeddability was not fully validated because the available browser embed check returned YouTube Error 153."
+  },
+  {
+    "row": 21,
+    "title": "COOOK PARDON",
+    "artists": [
+      "xxxd1or",
+      "Vizioner",
+      "DedSec"
+    ],
+    "album": "COOOK PARDON",
+    "durationSeconds": 92,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "EWRLV-MfGvM",
+    "channelName": "xxxd1or - Topic",
+    "verificationNotes": "The visible artist spelling xxxdlor is corrected to xxxd1or (digit one): Qobuz credits COOOK PARDON to xxxd1or, Vizioner, and dedsec (https://www.qobuz.com/us-en/album/coook-pardon-xxxd1or/sc97opf57m82y). YouTube search found the exact Topic upload at 1:33; oEmbed confirms title=COOOK PARDON and author=xxxd1or - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=EWRLV-MfGvM&format=json). The browser embed could not be promoted to verified because the available player surface returned Error 153."
+  },
+  {
+    "row": 22,
+    "title": "MONTAGEM GUERREIRO",
+    "artists": [
+      "Avenxir",
+      "SUNJI"
+    ],
+    "album": "MONTAGEM GUERREIRO",
+    "durationSeconds": 66,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "wGehOGFFf8o",
+    "channelName": "Avenxir - Topic",
+    "verificationNotes": "The official Topic upload is https://www.youtube.com/watch?v=wGehOGFFf8o; oEmbed confirms title=MONTAGEM GUERREIRO and author=Avenxir - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=wGehOGFFf8o&format=json). Beatport and Spotify independently identify the base recording by Avenxir and SUNJI as 1:06 (https://www.beatport.com/track/montagem-guerreiro/29041454 and https://open.spotify.com/embed/artist/72NhFAGG5Pt91VbheJeEPG). The available browser embed test returned Error 153, so playback/embeddability remains unconfirmed."
+  },
+  {
+    "row": 23,
+    "title": "SEM DEMORA - Ultra Slowed",
+    "artists": [
+      "Dj Samir",
+      "MXXNAVRA",
+      "SIXTINAGER"
+    ],
+    "album": "SEM DEMORA",
+    "durationSeconds": 130,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "0bzYj7SdewA",
+    "channelName": "Dj Samir - Topic",
+    "verificationNotes": "YouTube's official Topic result matches SEM DEMORA (Ultra Slowed), all three credited artists, and shows 2:11; Spotify release metadata gives the catalog duration 2:10 (https://open.spotify.com/album/0OsEWo2ZfCRixpPzukojpw). oEmbed confirms title=SEM DEMORA (Ultra Slowed) and author=Dj Samir - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=0bzYj7SdewA&format=json). The browser embed surface was not able to reach a playable state and returned Error 153."
+  },
+  {
+    "row": 24,
+    "title": "Hijo de la Luna - Piano Version",
+    "artists": [
+      "Penguin Piano"
+    ],
+    "album": "If I Am With You",
+    "durationSeconds": 105,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "elFMyycw_U4",
+    "channelName": "Penguin Piano - Topic",
+    "verificationNotes": "The visible artist spelling Penquin Piano is corrected to Penguin Piano. The official YouTube result matches the exact title, album, producer, and composer: https://www.youtube.com/watch?v=elFMyycw_U4. oEmbed confirms title=Hijo de la Luna - Piano Version and author=Penguin Piano - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=elFMyycw_U4&format=json). Spotify and Soundcharts list the same Penguin Piano track at 1:45 (https://open.spotify.com/intl-de/track/4VzeYCstDKVSZ2LBT2gs2f and https://soundcharts.com/en/song/9d509ce0-fffb-4395-9bab-c96bfffc5125). Browser playback was not fully confirmed because the available embed surface returned Error 153."
+  },
+  {
+    "row": 25,
+    "title": "Hijo de la Luna",
+    "artists": [
+      "Mecano"
+    ],
+    "album": "Entre el Cielo y el Suelo (Bonus Tracks Edition)",
+    "durationSeconds": 259,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "candidate",
+    "youtubeId": "sIIEP6pVACA",
+    "channelName": "Mecano - Topic",
+    "verificationNotes": "The cropped album text resolves to the full current streaming edition Entre el Cielo y el Suelo (Bonus Tracks Edition): Spotify identifies this exact 4:19 track under that release (https://open.spotify.com/track/4ZpPJiE8aoM33UrNmp4NAa), while discography sources establish that the original album is the 1986 Mecano album Entre el Cielo y el Suelo and that current editions add bonus tracks (https://es.wikipedia.org/wiki/Entre_el_cielo_y_el_suelo and https://mecano.fandom.com/es/wiki/Entre_el_Cielo_y_el_Suelo). The official Mecano Topic upload https://www.youtube.com/watch?v=sIIEP6pVACA has exact title Hijo de la Luna; oEmbed confirms author=Mecano - Topic (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=sIIEP6pVACA&format=json). The available browser embed check could not confirm playback because it returned Error 153."
+  },
+  {
+    "row": 26,
+    "title": "Breakin' Dishes",
+    "artists": [
+      "Rihanna"
+    ],
+    "album": "Good Girl Gone Bad: Reloaded",
+    "durationSeconds": 200,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "verified",
+    "youtubeId": "LO71pC20BDI",
+    "channelName": "Rihanna - Topic",
+    "verificationNotes": "Complete album title confirmed by Apple Music: https://music.apple.com/ua/album/good-girl-gone-bad-reloaded/1441154435. YouTube oEmbed returned title Breakin' Dishes and author Rihanna - Topic: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=LO71pC20BDI&format=json. The YouTube player reached playable state and showed 3:21, within 1 second of the supplied 3:20; no embedding error was observed. Source: https://www.youtube.com/watch?v=LO71pC20BDI"
+  },
+  {
+    "row": 27,
+    "title": "Fuera Del Planeta",
+    "artists": [
+      "Randy Nota Loca",
+      "Eloy"
+    ],
+    "album": "Fuera Del Planeta",
+    "durationSeconds": 222,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "verified",
+    "youtubeId": "LQPalS90uFo",
+    "channelName": "EloyOfficial",
+    "verificationNotes": "YouTube oEmbed returned Eloy Ft.Randy - Fuera Del Planeta by EloyOfficial: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=LQPalS90uFo&format=json. The official artist-channel upload reached playable state and showed 3:44, within 2 seconds of the supplied 3:42. Spotify independently lists Fuera Del Planeta by Randy Nota Loca and Eloy at 3:42: https://open.spotify.com/track/47fbhs2Yl0U2ZLZwJ4pZ8K. Source: https://www.youtube.com/watch?v=LQPalS90uFo"
+  },
+  {
+    "row": 28,
+    "title": "S0N6F0RMYD34TH (Fatal Slowed)",
+    "artists": [
+      "STAKILLAZ",
+      "DISGRACEMODE"
+    ],
+    "album": "S0N6F0RMYD34TH",
+    "durationSeconds": 118,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "verified",
+    "youtubeId": "K4Q7r2Qv8GE",
+    "channelName": "STAKILLAZ - Topic",
+    "verificationNotes": "Corrected the stylized source spelling to S0N6F0RMYD34TH and the parenthesized edit name used by the official release. YouTube search identified the exact STAKILLAZ - Topic upload; oEmbed returned S0N6F0RMYD34TH (Fatal Slowed), author STAKILLAZ - Topic: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=K4Q7r2Qv8GE&format=json. The playable YouTube page showed 1:58. MusicBrainz independently lists the Fatal Slowed edition at 1:59: https://musicbrainz.org/release/330e8b97-65b8-4756-908b-1697709c7b0f. Source: https://www.youtube.com/watch?v=K4Q7r2Qv8GE"
+  },
+  {
+    "row": 29,
+    "title": "TOMA NO CU (Maria Gasolina) (Slowed)",
+    "artists": [
+      "DJ EXE",
+      "CACAU CHUU"
+    ],
+    "album": "TOMA NO CU (Maria Gasolina)",
+    "durationSeconds": 102,
+    "dateAdded": "3 weeks ago",
+    "sourceStatus": "verified",
+    "youtubeId": "STf6aQcTpqU",
+    "channelName": "DJ EXE - Topic",
+    "verificationNotes": "Exact Slowed edit verified, not substituted with the Ultra Slowed version. YouTube oEmbed returned the exact title and DJ EXE - Topic author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=STf6aQcTpqU&format=json. The playable page showed 1:43, within 1 second of the supplied 1:42. Store metadata confirms the title/edit and artists: https://audiomack.com/dj-exe/song/toma-no-cu-maria-gasolina-slowed. Source: https://www.youtube.com/watch?v=STf6aQcTpqU"
+  },
+  {
+    "row": 30,
+    "title": "Iss Tarah",
+    "artists": [
+      "Chaar Diwaari",
+      "Sonu Nigam"
+    ],
+    "album": "Parvana - EP",
+    "durationSeconds": 323,
+    "dateAdded": "16 Aug 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "DxelcmYNNoU",
+    "channelName": "Chaar Diwaari - Topic",
+    "verificationNotes": "Album corrected from the supplied track-name value Iss Tarah to the official Parvana - EP metadata; the official visualizer is labeled Parvana EP: https://www.youtube.com/watch?v=s4fYA_wkta8. YouTube oEmbed returned Iss Tarah by Chaar Diwaari - Topic: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=DxelcmYNNoU&format=json. The playable Topic upload showed 5:23 exactly. Independent credits identify Chaar Diwaari and Sonu Nigam and the Parvana EP: https://www.shazam.com/en-us/song/1872737837/iss-tarah. Source: https://www.youtube.com/watch?v=DxelcmYNNoU"
+  },
+  {
+    "row": 31,
+    "title": "One Dance (feat. WizKid & Kyla)",
+    "artists": [
+      "Drake",
+      "Wizkid",
+      "Kyla"
+    ],
+    "album": "Views",
+    "durationSeconds": 173,
+    "dateAdded": "15 Aug 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "FOqKN-ouAUE",
+    "channelName": "Drake Media",
+    "verificationNotes": "Plausible exact audio candidate: oEmbed returned One Dance (feat. WizKid & Kyla) - Drake (Official Audio), author Drake Media: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=FOqKN-ouAUE&format=json. The player reached playable state and showed 2:54, within 1 second of the supplied 2:53. It is not an official Drake/Topic channel upload, so this remains candidate rather than verified. Album and canonical duration are independently confirmed by the track metadata: https://open.spotify.com/track/5FCMCVzTXs8zFgRAAR8BGK. Source: https://www.youtube.com/watch?v=FOqKN-ouAUE"
+  },
+  {
+    "row": 32,
+    "title": "Pardon My French",
+    "artists": [
+      "Chalentia cheriel"
+    ],
+    "album": "Pardon My French",
+    "durationSeconds": 158,
+    "dateAdded": "15 Aug 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "iZ4RRQn4NFI",
+    "channelName": "Release - Topic",
+    "verificationNotes": "Visible artist metadata preserved exactly as supplied. YouTube oEmbed returned Pardon My French by Release - Topic: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=iZ4RRQn4NFI&format=json. The watch page description explicitly credits Provided to YouTube by IIP-DDS and Pardon My French · Chalentia cheriel; the player reached playable state and showed 2:38 exactly. Source: https://www.youtube.com/watch?v=iZ4RRQn4NFI"
+  },
+  {
+    "row": 33,
+    "title": "Say My Name",
+    "artists": [
+      "David Guetta",
+      "Bebe Rexha",
+      "J Balvin"
+    ],
+    "album": "7",
+    "durationSeconds": 198,
+    "dateAdded": "14 Aug 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "fM-7nvr1QVU",
+    "channelName": "David Guetta",
+    "verificationNotes": "Official David Guetta channel lyric-video upload. YouTube oEmbed returned David Guetta, Bebe Rexha & J Balvin - Say My Name (Lyric video) by David Guetta: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=fM-7nvr1QVU&format=json. The playable page showed 3:18 exactly, and the official description credits all three performers. Source: https://www.youtube.com/watch?v=fM-7nvr1QVU"
+  },
+  {
+    "row": 34,
+    "title": "Never a Lame",
+    "artists": [
+      "Duy Tu"
+    ],
+    "album": "Never a Lame",
+    "durationSeconds": 176,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "unresolved",
+    "youtubeId": null,
+    "channelName": null,
+    "verificationNotes": "The supplied catalog metadata is specific, but the focused YouTube search returned no exact Duy Tu upload or Topic result; unrelated results were rejected. No YouTube ID is attached rather than guessing: https://www.youtube.com/results?search_query=Never+a+Lame+Duy+Tu"
+  },
+  {
+    "row": 35,
+    "title": "Waiting For Love - Sped Up",
+    "artists": [
+      "RenOwned"
+    ],
+    "album": "Waiting For Love",
+    "durationSeconds": 192,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "unresolved",
+    "youtubeId": null,
+    "channelName": null,
+    "verificationNotes": "Exact catalog metadata is corroborated for Ren0wned/RenOwned and 3:12, including the Waiting For Love - Sped Up release: https://volt.fm/track/500578164/waiting-for-love-sped-up-by-ren0wned. Focused YouTube searches returned only unrelated Avicii sped-up/nightcore uploads, not a confident RenOwned source, so no ID is attached: https://www.youtube.com/results?search_query=Waiting+For+Love+Sped+Up+Ren0wned"
+  },
+  {
+    "row": 36,
+    "title": "One of a Kind",
+    "artists": [
+      "Duy Tu"
+    ],
+    "album": "One of a Kind",
+    "durationSeconds": 123,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "unresolved",
+    "youtubeId": null,
+    "channelName": null,
+    "verificationNotes": "Spotify confirms the exact Duy Tu single and 2:03 duration: https://open.spotify.com/album/0U4etFgR3OECjirLijx7H4. The focused YouTube search returned unrelated One of a Kind uploads and no confident Duy Tu source, so no ID is attached: https://www.youtube.com/results?search_query=One+of+a+Kind+Duy+Tu"
+  },
+  {
+    "row": 37,
+    "title": "AKAI (Slowed)",
+    "artists": [
+      "UdieNnx",
+      "HXVSAGE",
+      "Mc Luizinho"
+    ],
+    "album": "UDIXSTATE",
+    "durationSeconds": 96,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "iS_8v1tos0U",
+    "channelName": "UdieNnx - Topic",
+    "verificationNotes": "Corrected the hyphenated input title to the canonical AKAI (Slowed). YouTube oEmbed returned the exact title and UdieNnx - Topic author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=iS_8v1tos0U&format=json. The playable page showed 1:37, within 1 second of the supplied 1:36. Independent track metadata lists the same artists, UDIXSTATE, and 1:36: https://songdata.io/track/4Td5Zqi4XzkMdesiBJRZTh/AKAI-Slowed-by-UdieNnx-HXVSAGE-Mc-Luizinho. Source: https://www.youtube.com/watch?v=iS_8v1tos0U"
+  },
+  {
+    "row": 38,
+    "title": "MONTAGEM OSCURIDA",
+    "artists": [
+      "RVNGE",
+      "Dhruv Vajasi"
+    ],
+    "album": "MONTAGEM OSCURIDA",
+    "durationSeconds": 111,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "jUi4sGj1rFw",
+    "channelName": "Dhruv Vajasi",
+    "verificationNotes": "Official Dhruv Vajasi artist-channel audio upload. YouTube oEmbed returned Dhruv Vajasi, RVNGE - MONTAGEM OSCURIDA (Official Audio): https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=jUi4sGj1rFw&format=json. The playable page showed 1:52, within 1 second of the supplied 1:51. Beatport independently lists the same artists, album/title, and 1:51: https://www.beatport.com/track/montagem-oscurida/29101342. Source: https://www.youtube.com/watch?v=jUi4sGj1rFw"
+  },
+  {
+    "row": 39,
+    "title": "MONTAGEM BLACKOUT",
+    "artists": [
+      "ALZO",
+      "PHONYMANE",
+      "Paizo"
+    ],
+    "album": "MONTAGEM BLACKOUT",
+    "durationSeconds": 68,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "f1LIAg8Z130",
+    "channelName": "Rubix Records",
+    "verificationNotes": "YouTube oEmbed returned MONTAGEM BLACKOUT - ALZO x PHONYMANE x Paizo by Rubix Records: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=f1LIAg8Z130&format=json. The label upload reached playable state and showed 1:07, within 1 second of the supplied 1:08. Independent creator/label metadata lists the same artists and approximately 1:09: https://www.newgrounds.com/audio/listen/1559927. Source: https://www.youtube.com/watch?v=f1LIAg8Z130"
+  },
+  {
+    "row": 40,
+    "title": "MONTAGEM SLAUGHTER",
+    "artists": [
+      "-Prey",
+      "PLAYA SSK",
+      "ken2ckky",
+      "vxnrsh"
+    ],
+    "album": "MONTAGEM SLAUGHTER",
+    "durationSeconds": 110,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "-VxNdbyfT7I",
+    "channelName": "Release - Topic",
+    "verificationNotes": "Corrected the final artist spelling from vxn rsh to the catalog spelling vxnrsh. YouTube search surfaced the exact official Topic upload; oEmbed returned MONTAGEM SLAUGHTER by Release - Topic: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=-VxNdbyfT7I&format=json. The playable page showed 1:51, within 1 second of the supplied 1:50. Audiomack and Spotify metadata confirm the artists and exact base edit at 1:50: https://audiomack.com/prey-22/album/montagem-slaughter and https://open.spotify.com/embed/playlist/0KpkDqXU9Q8L5XTplOovOl. Source: https://www.youtube.com/watch?v=-VxNdbyfT7I"
+  },
+  {
+    "row": 41,
+    "title": "MONTAGEM FURIA",
+    "artists": [
+      "Darzspeed"
+    ],
+    "album": "MONTAGEM FURIA",
+    "durationSeconds": 75,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "h9e_3Ojf6FM",
+    "channelName": "Darzspeed - Topic",
+    "verificationNotes": "YouTube search identifies h9e_3Ojf6FM as the auto-generated Darzspeed upload, shown at 1:16 versus the catalog's 1:15; the source description says Provided to YouTube by 0to8 and names Darzspeed. oEmbed confirms title MONTAGEM FURIA and author Darzspeed - Topic: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=h9e_3Ojf6FM&format=json. The direct embed check stayed at 0:00/0 seconds, and an extended check in the same Chrome session surfaced YouTube Error 153 before playback, so embeddability is not confirmed and this remains a candidate."
+  },
+  {
+    "row": 42,
+    "title": "MONTAGEM GAME",
+    "artists": [
+      "NISVANIS",
+      "vilvi"
+    ],
+    "album": "MONTAGEM GAME",
+    "durationSeconds": 70,
+    "dateAdded": "11 Aug 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "QJrHTUvRvX4",
+    "channelName": "NISVANIS - Topic",
+    "verificationNotes": "The requested spelling MONTAGEM GAIME / viivi appears to be a metadata typo: YouTube search found the exact 1:10 auto-generated release titled MONTAGEM GAME, with credits NISVANIS and vilvi, on NISVANIS - Topic. oEmbed confirms the corrected title and uploader: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=QJrHTUvRvX4&format=json. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 43,
+    "title": "MONTAGEM CASTELO",
+    "artists": [
+      "RXDXVIL",
+      "LUMIX"
+    ],
+    "album": "MONTAGEM CASTELO (Versions) - EP",
+    "durationSeconds": 100,
+    "dateAdded": "8 Aug 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "eCFUiAUJ-YA",
+    "channelName": "RXDXVIL",
+    "verificationNotes": "The cropped album resolves to MONTAGEM CASTELO (Versions) - EP, confirmed by Apple Music https://music.apple.com/us/album/montagem-castelo-versions-ep/1885996022 and Amazon's six-track listing https://music.amazon.com.br/albums/B0GSXVD8K6. The official RXDXVIL upload eCFUiAUJ-YA is titled RXDXVIL, LUMIX - MONTAGEM CASTELO; the release metadata lists 1:41, within one second of the catalog duration. oEmbed confirms title and author RXDXVIL: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=eCFUiAUJ-YA&format=json. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 44,
+    "title": "FREAKED OUT - AFTER HOURS SLOWED",
+    "artists": [
+      "Fat Papi",
+      "prodshushy"
+    ],
+    "album": "FREAKED OUT",
+    "durationSeconds": 180,
+    "dateAdded": "27 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "eTfOUGRsRkM",
+    "channelName": "broke records",
+    "verificationNotes": "YouTube search found the official broke records upload titled Fat Papi, prodshushy - FREAKED OUT (After Hours Slowed), duration 3:01, matching the named edit and within one second of the catalog duration. The result is also grouped in the official FREAKED OUT release album. oEmbed confirms exact title and author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=eTfOUGRsRkM&format=json. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 45,
+    "title": "FREAKED OUT",
+    "artists": [
+      "Fat Papi",
+      "prodshushy"
+    ],
+    "album": "FREAKED OUT",
+    "durationSeconds": 158,
+    "dateAdded": "27 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "4NI_fNIA9zg",
+    "channelName": "Fantazia Music",
+    "verificationNotes": "The official Fat Papi music video is 2:52, so it does not match the catalog's 2:38. YouTube search found the exact 2:38 lyric upload Fat Papi & prodshushy - FREAKED OUT (Lyrics) from Fantazia Music: https://www.youtube.com/watch?v=4NI_fNIA9zg. oEmbed confirms the title and uploader: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=4NI_fNIA9zg&format=json. This is a plausible exact recording from a legitimate creator channel but not an official artist/label upload; the direct embed check stayed at 0:00/0 seconds and the same Chrome session's extended check surfaced Error 153."
+  },
+  {
+    "row": 46,
+    "title": "MONTAGEM URANIUM",
+    "artists": [
+      "ZAYLO"
+    ],
+    "album": "MONTAGEM URANIUM",
+    "durationSeconds": 88,
+    "dateAdded": "26 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "KTSd2q8KQL4",
+    "channelName": "ZAYLO - Topic",
+    "verificationNotes": "KTSd2q8KQL4 is the auto-generated ZAYLO - Topic upload with exact title and the release's 1:28 duration; Soundcharts independently lists MONTAGEM URANIUM by ZAYLO at 1:28 and label void: https://soundcharts.com/es/song/ea60ac1a-118d-4b0a-9a52-723d7506bbdf. oEmbed confirms title and author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=KTSd2q8KQL4&format=json. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 47,
+    "title": "MONTAGEM ZXC - Super Slowed",
+    "artists": [
+      "prvst",
+      "kazumi.zxc"
+    ],
+    "album": "MONTAGEM ZXC",
+    "durationSeconds": 112,
+    "dateAdded": "5 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "R6s50aBPgKI",
+    "channelName": "prvst - Topic",
+    "verificationNotes": "YouTube's official Topic album listing gives distinct uploads for the three edits: Slowed 1:40, Super Slowed 1:53, and Ultra Slowed 2:09. The catalog's Super Slowed duration is 1:52, within one second. oEmbed confirms R6s50aBPgKI as MONTAGEM ZXC (Super Slowed) by prvst - Topic: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=R6s50aBPgKI&format=json. The Spotify/Apple release tracklist confirms the edit family and artists: https://open.spotify.com/track/3u4NXTHlfg5JEKMYRS26YX. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback."
+  },
+  {
+    "row": 48,
+    "title": "MONTAGEM ZXC - Ultra Slowed",
+    "artists": [
+      "prvst",
+      "kazumi.zxc"
+    ],
+    "album": "MONTAGEM ZXC",
+    "durationSeconds": 128,
+    "dateAdded": "5 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "x2ZM0HqmPI0",
+    "channelName": "prvst - Topic",
+    "verificationNotes": "The official prvst - Topic album listing identifies x2ZM0HqmPI0 as MONTAGEM ZXC (Ultra Slowed), 2:09, matching the requested edit and within one second of 2:08. The official album tracklist confirms the separate Slowed, Super Slowed, and Ultra Slowed recordings: https://open.spotify.com/track/3u4NXTHlfg5JEKMYRS26YX. oEmbed confirms title and author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=x2ZM0HqmPI0&format=json. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback."
+  },
+  {
+    "row": 49,
+    "title": "MONTAGEM ZXC",
+    "artists": [
+      "prvst",
+      "kazumi.zxc"
+    ],
+    "album": "MONTAGEM ZXC",
+    "durationSeconds": 90,
+    "dateAdded": "5 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "6TI7GTxNBMU",
+    "channelName": "prvst - Topic",
+    "verificationNotes": "YouTube's official Topic album listing identifies 6TI7GTxNBMU as the base MONTAGEM ZXC, 1:31, matching the catalog's 1:30 within one second. The Spotify release lists the base track separately from Slowed, Super Slowed, and Ultra Slowed: https://open.spotify.com/track/3u4NXTHlfg5JEKMYRS26YX. oEmbed confirms title and author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=6TI7GTxNBMU&format=json. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 50,
+    "title": "QUE PASA - Slowed",
+    "artists": [
+      "Nxxkz",
+      "Fyex",
+      "Dj Samir"
+    ],
+    "album": "QUE PASA",
+    "durationSeconds": 103,
+    "dateAdded": "1 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "D2XrdHm2bgk",
+    "channelName": "Nxxkz - Topic",
+    "verificationNotes": "D2XrdHm2bgk is the auto-generated Nxxkz - Topic upload titled QUE PASA (Slowed), with the exact 1:43 duration shown in YouTube search and the official EP metadata. oEmbed confirms title and author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=D2XrdHm2bgk&format=json. The official EP tracklist and credits are corroborated by Qobuz https://www.qobuz.com/us-en/album/que-pasa-nxxkz-fyex-and-dj-samir/i5neo5rovw505. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 51,
+    "title": "QUE PASA",
+    "artists": [
+      "Nxxkz",
+      "Fyex",
+      "Dj Samir"
+    ],
+    "album": "QUE PASA",
+    "durationSeconds": 92,
+    "dateAdded": "1 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "7OOyEjdl2LY",
+    "channelName": "Release - Topic",
+    "verificationNotes": "7OOyEjdl2LY is the auto-generated base QUE PASA upload, shown at 1:32 in YouTube search and matching the official EP metadata. oEmbed confirms title QUE PASA and the actual uploader name Release - Topic: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=7OOyEjdl2LY&format=json. Qobuz lists the same three artists and base duration: https://www.qobuz.com/us-en/album/que-pasa-nxxkz-fyex-and-dj-samir/i5neo5rovw505. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 52,
+    "title": "QUE PASA - Ultra Slowed",
+    "artists": [
+      "Nxxkz",
+      "Fyex",
+      "Dj Samir"
+    ],
+    "album": "QUE PASA",
+    "durationSeconds": 130,
+    "dateAdded": "1 Jul 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "ioAXYg9Qqhs",
+    "channelName": "Nxxkz - Topic",
+    "verificationNotes": "ioAXYg9Qqhs is the distinct auto-generated Nxxkz - Topic upload titled QUE PASA (Ultra Slowed), 2:11 on YouTube, matching the named edit and within one second of the catalog's 2:10. oEmbed confirms title and author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ioAXYg9Qqhs&format=json. Shazam links this exact official visualizer/edit and identifies the QUE PASA - EP: https://www.shazam.com/song/1820429622/que-pasa-ultra-slowed. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 53,
+    "title": "choose your fighter - slowed + reverb",
+    "artists": [
+      "NewEra"
+    ],
+    "album": "choose your fighter",
+    "durationSeconds": 158,
+    "dateAdded": "25 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "UJjFf0IBDXE",
+    "channelName": "NewEra - Topic",
+    "verificationNotes": "YouTube search found the NewEra - Topic auto-generated upload with the exact title and duration 2:39, within one second of the catalog's 2:38. Shazam independently identifies the same release as a NewEra track released by Trillex Music Group: https://www.shazam.com/song/1795232229/choose-your-fighter-slowed-plus-reverb. oEmbed confirms title and author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=UJjFf0IBDXE&format=json. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 54,
+    "title": "Jeene Laga Hoon (Lofi Mix)",
+    "artists": [
+      "Atif Aslam",
+      "Shreya Ghoshal",
+      "Abhimanyu-Pragya"
+    ],
+    "album": "Jeene Laga Hoon (Lofi Mix)",
+    "durationSeconds": 261,
+    "dateAdded": "25 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "wKT3GyBz3tI",
+    "channelName": "Atif Aslam - Topic",
+    "verificationNotes": "wKT3GyBz3tI is the official Atif Aslam - Topic upload, shown at 4:22 in YouTube search versus the catalog's 4:21. oEmbed confirms the exact title and uploader: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=wKT3GyBz3tI&format=json. Qobuz resolves the full main-artist credit as Atif Aslam, Shreya Ghoshal, and Abhimanyu-Pragya, with Sachin-Jigar as composer: https://www.qobuz.com/us-en/album/jeene-laga-hoon-lofi-mix-atif-aslam-shreya-ghoshal-abhimanyu-pragya/dexa5ko3ptdca. Shazam identifies the single edition as Jeene Laga Hoon (Lofi Mix) - Single and the same three performing/remix credits: https://www.shazam.com/song/1618520593/jeene-laga-hoon-lofi-mix. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 55,
+    "title": "Jeene Laga Hoon",
+    "artists": [
+      "Sachin-Jigar",
+      "Atif Aslam",
+      "Shreya Ghoshal"
+    ],
+    "album": "Ramaiya Vastavaiya (Original Motion Picture Soundtrack)",
+    "durationSeconds": 236,
+    "dateAdded": "25 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "3M3o3Ak1qBY",
+    "channelName": "Atif Aslam - Topic",
+    "verificationNotes": "3M3o3Ak1qBY is the official Atif Aslam - Topic auto-generated upload; YouTube search shows the exact 3:56 duration and its description credits Atif Aslam, Shreya Ghoshal, and Sachin-Jigar. oEmbed confirms title and author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=3M3o3Ak1qBY&format=json. Spotify and Amazon resolve the complete album edition as Ramaiya Vastavaiya (Original Motion Picture Soundtrack) and the artist list as Sachin-Jigar, Atif Aslam, Shreya Ghoshal: https://open.spotify.com/track/3t3wsY5IdLVzB9WidegJSU and https://music.amazon.in/tracks/B09KFPXVK8. The direct embed check stayed at 0:00/0 seconds; an extended check in the same Chrome session surfaced Error 153 before playback, so embeddability is not confirmed."
+  },
+  {
+    "row": 56,
+    "title": "Golden Brown",
+    "artists": [
+      "The Stranglers"
+    ],
+    "album": "Golden Brown",
+    "durationSeconds": 206,
+    "dateAdded": "4 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "7KIHvuMl4Kk",
+    "channelName": "stranglersofficial",
+    "verificationNotes": "YouTube search identified the official artist-channel upload https://www.youtube.com/watch?v=7KIHvuMl4Kk; oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=7KIHvuMl4Kk&format=json returned title 'The Stranglers - Golden Brown' and author 'stranglersofficial'. The watch-page metadata reports 207 seconds, one second from the catalog duration. A direct app-origin embed smoke check was attempted in Chrome, but the player returned Error 153/configuration failure in this environment, so embeddability is not fully verified."
+  },
+  {
+    "row": 57,
+    "title": "LAST CHANCE FUNK",
+    "artists": [
+      "TEENWXVE"
+    ],
+    "album": "LAST CHANCE FUNK",
+    "durationSeconds": 82,
+    "dateAdded": "4 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "7ENyxpnyVMw",
+    "channelName": "TEENWXVE - Topic",
+    "verificationNotes": "YouTube Topic upload https://www.youtube.com/watch?v=7ENyxpnyVMw matches the exact base edit; YouTube search identifies TEENWXVE as the official artist channel, and the release metadata at https://open.spotify.com/album/3a7fRFzDIKyxSSgLa2Zb3G lists the base track at 1:22. oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=7ENyxpnyVMw&format=json returned title 'LAST CHANCE FUNK' and author 'TEENWXVE - Topic'; watch-page lengthSeconds is 82. The browser embed smoke check did not reach a playable state in this environment, so this remains a candidate."
+  },
+  {
+    "row": 58,
+    "title": "LAST CHANCE FUNK (Slowed Version)",
+    "artists": [
+      "TEENWXVE"
+    ],
+    "album": "LAST CHANCE FUNK",
+    "durationSeconds": 95,
+    "dateAdded": "4 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "i-IlJUVljbM",
+    "channelName": "TEENWXVE - Topic",
+    "verificationNotes": "Distinct official Topic upload https://www.youtube.com/watch?v=i-IlJUVljbM matches the slowed edit, not row 57. oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=i-IlJUVljbM&format=json returned title 'LAST CHANCE FUNK (Slowed Version)' and author 'TEENWXVE - Topic'; watch-page lengthSeconds is 95. Spotify release metadata at https://open.spotify.com/album/3a7fRFzDIKyxSSgLa2Zb3G also lists this exact edit at 1:35. Embeddability could not be fully confirmed because the direct browser embed check did not reach playable state in this environment."
+  },
+  {
+    "row": 59,
+    "title": "Arcano (Slowed)",
+    "artists": [
+      "Flame Runner",
+      "Dj Samir"
+    ],
+    "album": "Arcano",
+    "durationSeconds": 94,
+    "dateAdded": "2 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "Md3MdKXBxiE",
+    "channelName": "Flame Runner - Topic",
+    "verificationNotes": "Official Topic upload https://www.youtube.com/watch?v=Md3MdKXBxiE matches the named slowed edit. YouTube search shows the release credits Flame Runner and Dj Samir and PCR as label; oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Md3MdKXBxiE&format=json returned title 'Arcano (Slowed)' and author 'Flame Runner - Topic'. Watch-page lengthSeconds is 94, exactly matching the catalog duration. The browser embed smoke check was not playable in this environment, so status is candidate."
+  },
+  {
+    "row": 60,
+    "title": "Arcano",
+    "artists": [
+      "Flame Runner",
+      "Dj Samir"
+    ],
+    "album": "Arcano",
+    "durationSeconds": 86,
+    "dateAdded": "2 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "81v97WLAldM",
+    "channelName": "Flame Runner - Topic",
+    "verificationNotes": "Distinct official Topic upload https://www.youtube.com/watch?v=81v97WLAldM matches the base edit and is not the slowed upload in row 59. YouTube search shows Flame Runner and Dj Samir with PCR distribution; oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=81v97WLAldM&format=json returned title 'Arcano' and author 'Flame Runner - Topic'. Watch-page lengthSeconds is 87, within one second of the catalog duration. Embeddability was not fully verified because the direct browser check did not reach a playable state in this environment."
+  },
+  {
+    "row": 61,
+    "title": "Softcore",
+    "artists": [
+      "The Neighbourhood"
+    ],
+    "album": "Hard To Imagine The Neighbourhood Ever Changing",
+    "durationSeconds": 206,
+    "dateAdded": "1 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "ggG9ySCChYw",
+    "channelName": "TheNeighbourhoodVEVO",
+    "verificationNotes": "The cropped album resolves to 'Hard To Imagine The Neighbourhood Ever Changing': Shazam https://www.shazam.com/song/1440532753/softcore and the album reference https://the-neighbourhood.fandom.com/wiki/Hard_to_Imagine_the_Neighbourhood_Ever_Changing_%28Album%29 both place Softcore on that 2018 album. The official artist-channel upload is https://www.youtube.com/watch?v=ggG9ySCChYw; oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ggG9ySCChYw&format=json returned the exact title 'The Neighbourhood - Softcore (Official Audio)' and author 'TheNeighbourhoodVEVO'. Watch-page lengthSeconds is 210 versus the catalog's 206, a four-second difference; the direct embed check also failed to reach playable state, so this is a candidate."
+  },
+  {
+    "row": 62,
+    "title": "MONTAGEM FEARLESS",
+    "artists": [
+      "lirvie",
+      "DJ eu4oria",
+      "DJ FZ DA ZN",
+      "Matra!"
+    ],
+    "album": "MONTAGEM FEARLESS",
+    "durationSeconds": 108,
+    "dateAdded": "1 Jun 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "Jft2KBSKnjs",
+    "channelName": "lirvie - Topic",
+    "verificationNotes": "Official Topic upload https://www.youtube.com/watch?v=Jft2KBSKnjs is the base edit. Spotify release metadata https://open.spotify.com/track/5vmqflqYd426bm0EYuucLG lists the exact four artists and duration 1:48; YouTube search also lists those credits. oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Jft2KBSKnjs&format=json returned title 'MONTAGEM FEARLESS' and author 'lirvie - Topic'; watch-page lengthSeconds is 108. The direct embed smoke check did not reach a playable state in this environment, so embeddability remains unverified."
+  },
+  {
+    "row": 63,
+    "title": "Automotivo Blindado",
+    "artists": [
+      "DJ Rossini ZS",
+      "DJ MENOR DA Z.O",
+      "MC Zudo Boladão",
+      "MC Luis do Grau"
+    ],
+    "album": "Automotivo Blindado",
+    "durationSeconds": 226,
+    "dateAdded": "28 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "Mb4zpdQkeDk",
+    "channelName": "DJ Rossini ZS - Topic",
+    "verificationNotes": "The cropped artist metadata resolves to DJ Rossini ZS, DJ Menor da Z.O, MC Zudo Boladão, and featured MC Luis do Grau. Qobuz https://www.qobuz.com/us-en/album/automotivo-blindado-dj-rossini-zs-dj-menor-da-zo-mc-zudo-boladao/jdl8tg8fxpu6a and Apple Music https://music.apple.com/us/album/automotivo-blindado-feat-mc-luis-do-grau-single/1659572660 support the credits and 3:46 duration. Official Topic upload https://www.youtube.com/watch?v=Mb4zpdQkeDk; oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Mb4zpdQkeDk&format=json returned title 'Automotivo Blindado' and author 'DJ Rossini ZS - Topic'; watch-page lengthSeconds is 226. The direct browser embed environment did not reach playable state, so this is a candidate."
+  },
+  {
+    "row": 64,
+    "title": "Phonk Automotivo Blindado (Slowed & Reverb)",
+    "artists": [
+      "DJ Rossini ZS",
+      "DJ MENOR DA Z.O",
+      "MC Zudo Boladão",
+      "MC Luis do Grau"
+    ],
+    "album": "Phonk Automotivo Blindado (Slowed & Reverb)",
+    "durationSeconds": 295,
+    "dateAdded": "28 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "raFM4h0DqIA",
+    "channelName": "DJ Rossini ZS - Topic",
+    "verificationNotes": "The cropped title resolves to 'Phonk Automotivo Blindado (Slowed & Reverb)' and the cropped credits resolve to DJ Rossini ZS, DJ MENOR DA Z.O, MC Zudo Boladão, and MC Luis do Grau. Qobuz https://www.qobuz.com/fi-en/album/phonk-automotivo-blindado-dj-rossini-zs/rqdq7oj9lmjdb gives the same title, complete featured credits, and 4:55 length; YouTube search identifies the same four credits. Official Topic upload https://www.youtube.com/watch?v=raFM4h0DqIA; oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=raFM4h0DqIA&format=json returned the exact title and author 'DJ Rossini ZS - Topic'; watch-page lengthSeconds is 296, one second from the catalog duration. Browser playback was not fully confirmed in this environment."
+  },
+  {
+    "row": 65,
+    "title": "MONTAGEM CEINTA (Slowed)",
+    "artists": [
+      "Atic"
+    ],
+    "album": "MONTAGEM CEINTA",
+    "durationSeconds": 90,
+    "dateAdded": "24 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "qrNg1lm5ZbA",
+    "channelName": "Atic - Topic",
+    "verificationNotes": "Official Topic upload https://www.youtube.com/watch?v=qrNg1lm5ZbA matches the slowed edit. Spotify/Apple release metadata at https://open.spotify.com/track/4u1aCURouwQPkk7y2EYtyB and https://music.apple.com/us/album/montagem-ceinta-ep/1893595183 confirms Atic, the parent album, and 1:30 duration. oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=qrNg1lm5ZbA&format=json returned title 'MONTAGEM CEINTA (Slowed)' and author 'Atic - Topic'; watch-page lengthSeconds is 90. The direct browser check did not reach playable state in this environment, so status is candidate."
+  },
+  {
+    "row": 66,
+    "title": "MONTAGEM CEINTA",
+    "artists": [
+      "Atic"
+    ],
+    "album": "MONTAGEM CEINTA",
+    "durationSeconds": 76,
+    "dateAdded": "24 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "5gnQmz63Ozo",
+    "channelName": "Atic - Topic",
+    "verificationNotes": "Distinct official Topic upload https://www.youtube.com/watch?v=5gnQmz63Ozo matches the base edit and is separate from row 65. Spotify https://open.spotify.com/track/6lSTJ0uhjWrxsxrvNTz6fj lists Atic's base MONTAGEM CEINTA at 1:16; oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=5gnQmz63Ozo&format=json returned title 'MONTAGEM CEINTA' and author 'Atic - Topic', and watch-page lengthSeconds is 76. The direct browser embed check did not reach a playable state in this environment, so embeddability remains unverified."
+  },
+  {
+    "row": 67,
+    "title": "Udaarian",
+    "artists": [
+      "Satinder Sartaaj"
+    ],
+    "album": "Seasons Of Sartaaj",
+    "durationSeconds": 342,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "WqHzTIjoooQ",
+    "channelName": "Satinder Sartaaj - Topic",
+    "verificationNotes": "Official Topic upload https://www.youtube.com/watch?v=WqHzTIjoooQ has title Udaarian and album Seasons Of Sartaaj in the YouTube release metadata; the official artist channel is identified in YouTube search. oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=WqHzTIjoooQ&format=json returned title 'Udaarian' and author 'Satinder Sartaaj - Topic'; watch-page lengthSeconds is 343, one second from the catalog duration. The direct embed environment did not reach a playable state, so this remains a candidate."
+  },
+  {
+    "row": 68,
+    "title": "LUZ DE VAPOR (Super Slowed)",
+    "artists": [
+      "BOOTY LEAK",
+      "NTPV",
+      "GodDamn",
+      "Phonk King",
+      "MC Irmão"
+    ],
+    "album": "LUZ DE VAPOR",
+    "durationSeconds": 116,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "7aov8IDXhVc",
+    "channelName": "BOOTY LEAK - Topic",
+    "verificationNotes": "The cropped fifth credit resolves to MC Irmão. Shazam https://www.shazam.com/song/1827053879/luz-de-vapor-feat-mc-irmc3a3o-super-slowed lists the full performing credits BOOTY LEAK, NTPV, GodDamn, Phonk King, and MC Irmão and identifies the feat. form; the official Topic upload uses the canonical title 'LUZ DE VAPOR (Super Slowed)' at https://www.youtube.com/watch?v=7aov8IDXhVc. oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=7aov8IDXhVc&format=json returned that exact title and author 'BOOTY LEAK - Topic'; watch-page lengthSeconds is 116. Embeddability was not fully confirmed because the direct browser check did not reach playable state in this environment."
+  },
+  {
+    "row": 69,
+    "title": "KLYN (Slowed)",
+    "artists": [
+      "WARMANE",
+      "Habazane",
+      "viralune",
+      "TRXSHBXY"
+    ],
+    "album": "KLYN",
+    "durationSeconds": 80,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "JYEWxOa9bCY",
+    "channelName": "WARMANE - Topic",
+    "verificationNotes": "Official Topic upload https://www.youtube.com/watch?v=JYEWxOa9bCY matches the slowed edit and exact four-artist credit. Spotify https://open.spotify.com/album/6YVadGvFmADnt30mFRLHpW lists KLYN (Slowed) at 1:20; oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=JYEWxOa9bCY&format=json returned title 'KLYN (Slowed)' and author 'WARMANE - Topic'. Watch-page lengthSeconds is 81, within one second of the catalog duration. The browser embed check did not reach a playable state in this environment, so this is a candidate."
+  },
+  {
+    "row": 70,
+    "title": "Breathe",
+    "artists": [
+      "Olly Alexander (Years & Years)"
+    ],
+    "album": "Take Shelter",
+    "durationSeconds": 233,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "lJzWrHJUNwI",
+    "channelName": "Olly Alexander",
+    "verificationNotes": "Official artist-channel upload https://www.youtube.com/watch?v=lJzWrHJUNwI is 'Years & Years - Breathe (Official Audio)'. Spotify https://open.spotify.com/album/2dzxJbiJKhQo2aqUrtjZP0 and Shazam https://www.shazam.com/en-us/song/1444289092/breathe confirm Olly Alexander/Years & Years, Take Shelter, and the exact 3:53 duration. oEmbed https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=lJzWrHJUNwI&format=json returned title 'Years & Years - Breathe (Official Audio)' and author 'Olly Alexander'; watch-page lengthSeconds is 233. The direct browser embed check did not reach a playable state in this environment, so embeddability remains unverified."
+  },
+  {
+    "row": 71,
+    "title": "X-COOL! - Slowed",
+    "artists": [
+      "tienanh109",
+      "HDN",
+      "MC K3"
+    ],
+    "album": "X-COOL!",
+    "durationSeconds": 115,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "YNsfnUbHcwQ",
+    "channelName": "tienanh109 - Topic",
+    "verificationNotes": "Exact official Topic upload: YouTube title is X-COOL! (Slowed), the description credits tienanh109, HDN and MC K3, and the official-channel search result showed 1:56. The YouTube player loaded to a playable state and reported 1:56 (one second over the catalog value). oEmbed confirmed title/author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=YNsfnUbHcwQ&format=json. Independent catalog metadata lists the same artists, album X-COOL!, and 1:55: https://www.nhaccuatui.com/playlist/WWMCHd4jrhMZ."
+  },
+  {
+    "row": 72,
+    "title": "Succession (Main Title Theme)",
+    "artists": [
+      "Nicholas Britell"
+    ],
+    "album": "Succession: Season 1 (HBO Original Series Soundtrack)",
+    "durationSeconds": 102,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "Wp5_YW67kYU",
+    "channelName": "Nicholas Britell - Topic",
+    "verificationNotes": "Resolved the cropped credits from official/catalog metadata: composer/artist Nicholas Britell and complete album title Succession: Season 1 (HBO Original Series Soundtrack). Spotify lists this track at 1:42 on that 26-track album: https://open.spotify.com/album/1IqhujuUe813gfAFVictfm. The official Nicholas Britell YouTube/Topic upload has the exact title, description credits Milan/HBO, and the browser player loaded and reported 1:42. oEmbed confirmed title/author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Wp5_YW67kYU&format=json."
+  },
+  {
+    "row": 73,
+    "title": "prince of egypt - Slowed Down",
+    "artists": [
+      "Mofe."
+    ],
+    "album": "prince of egypt (Slowed Down)",
+    "durationSeconds": 154,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "kRa0WaYmtlg",
+    "channelName": "Mofe. - Topic",
+    "verificationNotes": "Resolved the cropped version/album title as prince of egypt (Slowed Down). Spotify and Beatport both identify Mofe., the version, The System, and 2:34: https://open.spotify.com/track/1H0hTKS9oXJyZCXdWaZPiF and https://www.beatport.com/track/prince-of-egypt/22972047. The official Mofe. Topic upload title is prince of egypt (Slowed Down); its description credits Mofe. and The Orchard/The System. The browser player loaded and reported 2:34. oEmbed confirmed title/author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=kRa0WaYmtlg&format=json."
+  },
+  {
+    "row": 74,
+    "title": "On My Way",
+    "artists": [
+      "Alan Walker",
+      "Sabrina Carpenter",
+      "Farruko"
+    ],
+    "album": "On My Way",
+    "durationSeconds": 193,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "IdICUeV_SqA",
+    "channelName": "Alan Walker - Topic",
+    "verificationNotes": "Resolved the cropped credit list to Alan Walker, Sabrina Carpenter and Farruko. The official Alan Walker Topic result description says Sony provided On My Way (Alan Walker, Sabrina Carpenter, Farruko), and the browser player loaded and reported the exact 3:13 catalog duration. oEmbed confirmed title/author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=IdICUeV_SqA&format=json. The official alternate video also confirms all three credits but is a longer 3:36 edit, so it was not used."
+  },
+  {
+    "row": 75,
+    "title": "Esse Não é Meu Fim",
+    "artists": [
+      "Preet"
+    ],
+    "album": "Esse Não é Meu Fim",
+    "durationSeconds": 81,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "unresolved",
+    "youtubeId": null,
+    "channelName": null,
+    "verificationNotes": "Official retail metadata confirms a Preet single named Esse Não e Meu Fim at 1:21, released 31 October 2025: https://music.amazon.in/tracks/B0FYYMDQ21. YouTube research did not find a matching Preet upload; the closest indexed result was a different 2:24 track by DJ Filipe Max with the same/similar title, which was rejected. No confident exact embeddable YouTube source was found."
+  },
+  {
+    "row": 76,
+    "title": "Dracula",
+    "artists": [
+      "Tame Impala"
+    ],
+    "album": "Deadbeat",
+    "durationSeconds": 205,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "HWyzKmXquJk",
+    "channelName": "TrendingTracks",
+    "verificationNotes": "Catalog research corrects the album to Deadbeat: Apple Music lists Dracula as track 3 by Tame Impala at 3:25, while also showing a separate Dracula single release: https://music.apple.com/us/album/dracula/1836226516 and https://music.apple.com/us/song/1836226730. The selected YouTube candidate is a verified TrendingTracks lyrics upload titled Tame Impala - Dracula (Lyrics); oEmbed confirmed title/author and the browser player loaded at 3:26, within one second of the catalog duration: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=HWyzKmXquJk&format=json. The official Tame Impala music video was also found, but its 3:54 runtime is 29 seconds longer and was rejected as the exact audio source, so this remains a candidate rather than verified."
+  },
+  {
+    "row": 77,
+    "title": "MONTAGEM ALQUIMIA - SLOWED",
+    "artists": [
+      "h6itam",
+      "n7san7os",
+      "Mc Menor Do Alvorada"
+    ],
+    "album": "MONTAGEM ALQUIMIA",
+    "durationSeconds": 113,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "6snDsbwxRUI",
+    "channelName": "h6itam - Topic",
+    "verificationNotes": "Exact official h6itam Topic upload: title MONTAGEM ALQUIMIA (SLOWED), description credits h6itam, n7san7os and Mc Menor Do Alvorada, and the browser player loaded and reported 1:53. Cifra Club independently confirms the same composition credits: https://www.cifraclub.com.br/h6itam/montagem-alquimia/letra/. oEmbed confirmed title/author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=6snDsbwxRUI&format=json."
+  },
+  {
+    "row": 78,
+    "title": "MONTAGEM PEGADORA - Slowed",
+    "artists": [
+      "Rubikdice",
+      "Chilx",
+      "WAA"
+    ],
+    "album": "MONTAGEM PEGADORA",
+    "durationSeconds": 102,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "4E4VaL5krv8",
+    "channelName": "Rubikdice - Topic",
+    "verificationNotes": "Exact official Rubikdice Topic upload: MONTAGEM PEGADORA (Slowed), with the description crediting Rubikdice, Chilx and WAA. The browser player loaded and reported the exact 1:42 duration. Web search also showed the same release under exclusive license to Sketch Music: https://www.youtube.com/watch?v=4E4VaL5krv8. oEmbed confirmed title/author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=4E4VaL5krv8&format=json."
+  },
+  {
+    "row": 79,
+    "title": "MONTAGEM CONTAGION - Ultra Slowed",
+    "artists": [
+      "SXXIKSER",
+      "weezyrsx",
+      "Matra!"
+    ],
+    "album": "MONTAGEM CONTAGION",
+    "durationSeconds": 98,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "verified",
+    "youtubeId": "dey5JrD5DE4",
+    "channelName": "SXXIKSER - Topic",
+    "verificationNotes": "Exact official Topic upload: MONTAGEM CONTAGION (Ultra Slowed). YouTube search showed SXXIKSER - Topic, the full credits SXXIKSER, weezyrsx and Matra!, and 1:39; the browser player loaded and reported 1:38, matching the catalog value. oEmbed confirmed title/author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=dey5JrD5DE4&format=json."
+  },
+  {
+    "row": 80,
+    "title": "MONTAGEM FEARLESS - Ultra Slowed",
+    "artists": [
+      "lirvie",
+      "DJ eu4oria",
+      "DJ FZ DA ZN",
+      "Matra!"
+    ],
+    "album": "MONTAGEM FEARLESS",
+    "durationSeconds": 152,
+    "dateAdded": "9 May 2026",
+    "sourceStatus": "candidate",
+    "youtubeId": "rQuircOkaFg",
+    "channelName": "TheGoodVibe",
+    "verificationNotes": "Distinct upload from the no-suffix row 62 source. TheGoodVibe search result title is exactly MONTAGEM FEARLESS (Ultra Slowed), and its description credits lirvie, DJ eu4oria, DJ FZ DA ZN and Matra!; oEmbed confirmed the title/author: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=rQuircOkaFg&format=json. The browser player loaded successfully and reported 2:33, one second over the catalog value of 2:32. Because this is a verified third-party music channel rather than an artist/label/Topic upload, and the runtime is not byte-exact, it is retained as a candidate."
+  },
+  {
+    "row": 81,
+    "title": "MONTAGEM ARCANO",
+    "artists": [],
+    "album": null,
+    "durationSeconds": null,
+    "dateAdded": null,
+    "sourceStatus": "unresolved",
+    "youtubeId": null,
+    "channelName": null,
+    "verificationNotes": "Fully unresolved because the source supplies only the title and live metadata shows multiple incompatible releases: MONTAGEM ARCANO - EP by h6itam, BEATHXVEN and Mc Menor Do Alvorada with a 1:38 base track (https://open.spotify.com/album/01Y54wKj3lxxmZ02y4ZzOr), MONTAGEM ARCANO by RYAN 4PLAY (https://music.apple.com/us/album/montagem-arcano/6767846187), and another MONTAGEM ARCANO by Shadow Phonk at 1:00 (https://open.spotify.com/track/79WAjc3ii2DNSsvrUsPUAv). With no artist, album, duration or date to disambiguate, no YouTube ID was assigned."
+  }
+]

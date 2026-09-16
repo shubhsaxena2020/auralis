@@ -1,0 +1,30 @@
+You are integrating already-researched, already-verified catalog data into an existing Next.js/React/TypeScript/Zustand music app (Auralis) at this working directory. This is a DATA INTEGRATION task, not a research task - do not re-research any track, do not change any sourceStatus, do not look up any additional video ids. The authoritative resolved dataset is at .audit/p4b-final.json (71 tracks, rows 11-81, each with title/artists/album/durationSeconds/dateAdded/sourceStatus/youtubeId/channelName/verificationNotes). sourceStatus values are "verified" (63 tracks - these get source.verified = true and a real youtubeId), "candidate" (2 tracks) and "unresolved" (6 tracks) - both candidate and unresolved must NOT be playable (source.verified = false), matching this app's existing "only verified is playable" rule already enforced by TrackRow.tsx's `playable = track.source.verified` check.
+
+READ FIRST: src/lib/types.ts, src/lib/real-tracks.ts, src/lib/demo-data.ts, src/stores/library-store.ts (the current catalogSeedVersion/likedSeedVersion migration pattern from the previous Phase 4 pass), and .audit/consolidated-phase4.md for full context on the existing architecture. Do not break any of the invariants documented there (single active provider, single YT iframe, versioned migration safety, defensive localStorage coercion, etc).
+
+YOUR TASK:
+
+1. In src/lib/real-tracks.ts, extend `realArtists`, `realAlbums`, and the `seeds` array with the 71 new tracks from .audit/p4b-final.json, continuing the existing id numbering scheme (rar11, rar12, ... for artists; ral11, ral12, ... for albums; rt11, rt12, ... for tracks - the existing entries go up to rar10/ral10/rt10). Group tracks into artists/albums sensibly the same way the existing 10 do (an artist entry can have multiple credited names as a single string, e.g. "DJ Rossini ZS, DJ MENOR DA Z.O, MC Zudo Boladão" the same way existing entries like "SABI, MIA BOYKA" do - do not invent a more complex multi-artist data model, follow the exact existing convention). Where multiple rows share the same artists+album (e.g. the several MONTAGEM ZXC / QUE PASA / MONTAGEM CEINTA / LAST CHANCE FUNK / Arcano edit pairs), reuse one artist/album entry with multiple tracks, exactly like the existing al1-al9 demo albums already do with multiple tracks per album.
+   - For "verified" rows: source = { provider: "youtube", id: youtubeId, verified: true, attribution: channelName }
+   - For "candidate" and "unresolved" rows: source = { provider: "youtube", id: youtubeId ?? "", verified: false } (no attribution needed when unverified)
+   - duration = durationSeconds from the JSON (already in seconds)
+   - dateAdded = the dateAdded string from the JSON (already formatted like the existing entries, e.g. "1 week ago", "16 Aug 2026")
+   - Use the resolved title/artists/album from the JSON (these already incorporate any corrections the research found, e.g. "Get High" stays artist "Narek" but unresolved; "S0N6F0RMYD34TH (Fatal Slowed)" corrects the earlier stylized spelling; etc.)
+
+2. In src/stores/library-store.ts, bump the migration to the next version per the existing catalogSeedVersion/likedSeedVersion pattern established in the last Phase 4 pass (should currently be version 1 - bump relevant seed(s) to version 2). Add a new seed list containing the ids of tracks with sourceStatus "verified" from this batch (the 63 verified tracks - do NOT include the 2 candidate or 6 unresolved ones, since they aren't playable). Seed these into Liked Songs on this migration, following the exact same idempotent, version-gated, non-duplicating, non-resurrecting pattern already used for the original 9 tracks (a user who already unliked one of these newly-seeded tracks after this migration runs once must never have it silently re-added on a later reload - same invariant as before, just for the new version). Do not touch or reset any existing user state (existing likes, playlists, recently played, search history) beyond adding the new seed ids that aren't already explicitly removed by the user.
+
+3. Verify src/lib/demo-data.ts's merged `tracks`/`artists`/`albums` exports automatically pick up the new entries (they should, since they already spread `realTracks`/`realArtists`/`realAlbums` from real-tracks.ts) - no change needed there unless something breaks.
+
+4. Add or extend an automated test asserting: total catalog track count increased by 71, migration is idempotent (running it twice doesn't duplicate), a track with sourceStatus "unresolved"/"candidate" (e.g. use "Get High" by Narek, or "MONTAGEM ARCANO") shows as unplayable in the UI (disabled Play, "Source not matched yet" or similar), and a newly-seeded verified track is liked by default but stays unliked after the user explicitly unlikes it and reloads (this is the same regression pattern as the existing catalog-reconstruction.spec.ts test for the original 9 tracks - follow that same pattern for the new batch).
+
+5. Confirm Search (Unicode-normalized), All Songs, Home's Recently Added shelf, and the playlist Add-to-Playlist picker all naturally include the new tracks (they should, since they all read from the shared `tracks` export) - spot check a couple in a real browser (npm run dev) if you want extra confidence, but this should require no additional code change since these are all already data-driven per the last Phase 4 pass.
+
+QUALITY BAR - run these for real, not just claimed:
+- npx tsc --noEmit
+- npm run lint
+- npm run build
+- npx playwright test (all previously-passing tests must still pass; new/updated tests must pass too)
+
+Do not modify anything in .audit/. Do not touch YouTubePlayer.tsx, PlayerEngine.tsx, or any provider-exclusivity/generation-token logic - this task is catalog data + migration only. Do not add any track, artist, or video id that isn't already in .audit/p4b-final.json - if you think something in that file looks wrong, flag it in your report rather than silently changing it.
+
+Write a report to .audit/codex-p4b-integration.md with real command output, the final catalog size, and counts of verified/candidate/unresolved tracks in the new batch.

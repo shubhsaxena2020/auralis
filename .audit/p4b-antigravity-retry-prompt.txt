@@ -1,0 +1,11 @@
+Short, narrowly-scoped verification task in the existing Auralis music web app (Next.js/React/Zustand) at this working directory. Do not research anything, do not read the whole codebase - go straight to this using a real browser (Playwright if available) against a locally started dev server (npm run dev, http://localhost:3000).
+
+A catalog expansion just added 71 tracks to src/lib/real-tracks.ts. Do exactly these 3 checks:
+
+1. Go to /collection/songs. Confirm the header shows "123 songs" (or close to it). Click Play on the track titled "One Dance" and confirm real YouTube playback starts (exactly one iframe with src containing youtube.com, and the Now Playing title shows "One Dance").
+
+2. Find the track "MONTAGEM ARCANO" in the All Songs list. Confirm it is visually disabled/unplayable (aria-disabled="true" or similar) and clicking it does not start playback.
+
+3. In the browser console, run: localStorage.setItem('auralis-library', JSON.stringify({state:{catalogSeedVersion:1,likedSeedVersion:1,likedTrackIds:['rt2']},version:0})) then reload /collection/tracks. Confirm via localStorage.getItem('auralis-library') that likedSeedVersion becomes 2, likedTrackIds still contains 'rt2', and the array has no duplicate entries.
+
+Report PASS/FAIL for each of the 3 checks with the real evidence to .audit/antigravity-p4b-retry-check.md. Do not modify any source file. Stop as soon as done - do not expand scope.

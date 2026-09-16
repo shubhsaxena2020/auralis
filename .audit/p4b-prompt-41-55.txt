@@ -1,0 +1,84 @@
+You are doing RESEARCH ONLY - source resolution for a music catalog. Do NOT edit any source code in this repository. Do NOT run npm/next/playwright commands. Your only output is one JSON file, written to the exact path given at the end of this prompt.
+
+CONTEXT: Auralis is a music web app that plays real music exclusively through the official YouTube IFrame Player API (https://developers.google.com/youtube/iframe_api_reference) - never yt-dlp, youtube-dl, ytdl-core, raw stream extraction, MP3 downloads, audio ripping, hidden/off-screen players, or third-party stream proxies. You are resolving each track below to a real, legitimate, embeddable YouTube video id (or determining one cannot be confidently found).
+
+RESOLUTION PRIORITY ORDER (use the highest-priority match you can confidently verify):
+1. Official artist channel
+2. Official label channel
+3. YouTube "Topic" / official auto-generated artist upload
+4. Official music video
+5. A clearly exact, legitimate creator upload (e.g. a named phonk/montage producer's own channel uploading their own edit/slowed-reverb version)
+
+VERIFICATION REQUIRED for each candidate before calling it "verified":
+- Title match (accounting for the exact edit/version named, e.g. "Slowed", "Ultra Slowed", "Piano Version" - these are DIFFERENT uploads from the base track and must not be substituted for each other)
+- Artist/uploader match
+- Duration match within a few seconds of the given duration
+- Use the YouTube oEmbed endpoint (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDEO_ID&format=json) to confirm title/author_name for a candidate id. This alone is NOT sufficient to mark "verified" - it only confirms metadata, not that the IFrame player will actually reach a playable state.
+- Where practical, also do a real browser check (e.g. via a Playwright browser navigating to https://www.youtube.com/embed/VIDEO_ID or using the actual IFrame API) to check for embeddability - watch for error codes 101/150/153 (embedding disabled / blocked), confirm the video loads to a playable state.
+
+SOURCE STATUS MODEL - assign exactly one per track:
+- "verified": you found and validated an exact match per the above, confident it is the correct real recording/edit and it embeds successfully.
+- "candidate": you found a plausible match but could not fully verify (e.g. couldn't confirm exact edit version, or couldn't browser-test embeddability, or duration is close but not exact) - explain why in your notes.
+- "unresolved": you could not find a confident match at all, OR the source metadata given is too ambiguous/cropped to search for (e.g. only a title with no artist). Do NOT guess. Do NOT invent an artist, album, or video id. Leave it unresolved rather than attach a wrong recording.
+
+For rows where the prompt explicitly says the album/artist/title is cropped or ambiguous and asks you to "resolve exact credits/edition" - do real research (web search, checking official channels, checking album metadata sites) to try to fill in the missing piece with real, cited confidence. If you cannot find it with real confidence, leave it unresolved and say so - never invent.
+
+OUTPUT FORMAT: a single JSON array, one object per track, in this exact shape:
+[
+  {
+    "row": 11,
+    "title": "exact title as given or corrected with justification",
+    "artists": ["Artist One", "Artist Two"],
+    "album": "album title",
+    "durationSeconds": 231,
+    "dateAdded": "1 week ago",
+    "sourceStatus": "verified" | "candidate" | "unresolved",
+    "youtubeId": "the video id, or null if unresolved",
+    "channelName": "the uploading channel name, or null",
+    "verificationNotes": "what you checked and how confident you are - be specific and honest, cite what you actually found"
+  },
+  ...
+]
+
+Include EVERY row assigned to you below, even if unresolved (with youtubeId: null and sourceStatus: "unresolved"). Do not skip any row.
+
+Write the JSON array to this exact file path (nothing else, no markdown wrapper, no commentary outside the file):
+TRACKS TO RESOLVE (rows 41-55):
+
+41. "MONTAGEM FURIA" - Artist: Darzspeed - Album: MONTAGEM FURIA - Duration: 1:15 - dateAdded: "11 Aug 2026"
+
+42. "MONTAGEM GAIME" - Artists: NISVANIS, viivi - Album: MONTAGEM GAIME - Duration: 1:10 - dateAdded: "11 Aug 2026"
+
+43. "MONTAGEM CASTELO" - Artists: RXDXVIL, LUMIX - Album visible as: "MONTAGEM CASTELO (Ve...)" (cropped) - Duration: 1:40 - dateAdded: "8 Aug 2026"
+    Resolve the exact complete version name via real research.
+
+44. "FREAKED OUT - AFTER HOURS SLOWED" - Artists: Fat Papi, prodshushy - Album: FREAKED OUT - Duration: 3:00 - dateAdded: "27 Jul 2026"
+
+45. "FREAKED OUT" - Artists: Fat Papi, prodshushy - Album: FREAKED OUT - Duration: 2:38 - dateAdded: "27 Jul 2026"
+
+46. "MONTAGEM URANIUM" - Artist: ZAYLO - Album: MONTAGEM URANIUM - Duration: 1:28 - dateAdded: "26 Jul 2026"
+
+47. "MONTAGEM ZXC - Super Slowed" - Artists: prvst, kazumi.zxc - Album: MONTAGEM ZXC - Duration: 1:52 - dateAdded: "5 Jul 2026"
+
+48. "MONTAGEM ZXC - Ultra Slowed" - Artists: prvst, kazumi.zxc - Album: MONTAGEM ZXC - Duration: 2:08 - dateAdded: "5 Jul 2026"
+
+49. "MONTAGEM ZXC" - Artists: prvst, kazumi.zxc - Album: MONTAGEM ZXC - Duration: 1:30 - dateAdded: "5 Jul 2026"
+    Note: rows 47/48/49 are three DIFFERENT edits of the same underlying track - resolve each to its own distinct correct upload, do not reuse one video id for all three.
+
+50. "QUE PASA - Slowed" - Artists: Nxxkz, Fyex, Dj Samir - Album: QUE PASA - Duration: 1:43 - dateAdded: "1 Jul 2026"
+
+51. "QUE PASA" - Artists: Nxxkz, Fyex, Dj Samir - Album: QUE PASA - Duration: 1:32 - dateAdded: "1 Jul 2026"
+
+52. "QUE PASA - Ultra Slowed" - Artists: Nxxkz, Fyex, Dj Samir - Album: QUE PASA - Duration: 2:10 - dateAdded: "1 Jul 2026"
+    Note: rows 50/51/52 are three DIFFERENT edits of the same underlying track - resolve each to its own distinct correct upload, do not reuse one video id for all three.
+
+53. "choose your fighter - slowed + reverb" - Artist: NewEra - Album: choose your fighter - Duration: 2:38 - dateAdded: "25 Jun 2026"
+
+54. "Jeene Laga Hoon (Lofi Mix)" - Visible artists begin: "Atif Aslam, Shreya Ghoshal, ..." (cropped, more credits likely follow) - Duration: 4:21 - dateAdded: "25 Jun 2026"
+    Resolve the full, exact, complete artist credit list from reliable metadata (this is a known Bollywood lofi remix track).
+
+55. "Jeene Laga Hoon" - Visible credits: "Sachin-Jigar, Atif Aslam, Shreya ..." (cropped) - Album visible: "Ramaiya Vastavaiya (Origin...)" (cropped) - Duration: 3:56 - dateAdded: "25 Jun 2026"
+    Resolve the complete artist list and exact album edition/title via real research (this is from the Bollywood film "Ramaiya Vastavaiya").
+
+Write your output to: C:\Users\shubh\Projects\auralis\.audit\p4b-result-41-55.json
+C:\Users\shubh\Projects\auralis\.audit\p4b-result-41-55.json

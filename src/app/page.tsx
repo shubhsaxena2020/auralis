@@ -44,7 +44,10 @@ export default function HomePage() {
 
   const likedTracks = hydrated ? likedTrackIds.map(getTrack).filter((track): track is NonNullable<typeof track> => !!track) : [];
   const recentlyAdded = useMemo(
-    () => [...tracks].sort((a, b) => (b.dateAddedTimestamp ?? 0) - (a.dateAddedTimestamp ?? 0)).slice(0, 10),
+    () => [...tracks]
+      .filter((track) => track.source.verified)
+      .sort((a, b) => (b.dateAddedTimestamp ?? 0) - (a.dateAddedTimestamp ?? 0))
+      .slice(0, 10),
     []
   );
 

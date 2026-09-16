@@ -1,0 +1,86 @@
+You are doing RESEARCH ONLY - source resolution for a music catalog. Do NOT edit any source code in this repository. Do NOT run npm/next/playwright commands. Your only output is one JSON file, written to the exact path given at the end of this prompt.
+
+CONTEXT: Auralis is a music web app that plays real music exclusively through the official YouTube IFrame Player API (https://developers.google.com/youtube/iframe_api_reference) - never yt-dlp, youtube-dl, ytdl-core, raw stream extraction, MP3 downloads, audio ripping, hidden/off-screen players, or third-party stream proxies. You are resolving each track below to a real, legitimate, embeddable YouTube video id (or determining one cannot be confidently found).
+
+RESOLUTION PRIORITY ORDER (use the highest-priority match you can confidently verify):
+1. Official artist channel
+2. Official label channel
+3. YouTube "Topic" / official auto-generated artist upload
+4. Official music video
+5. A clearly exact, legitimate creator upload (e.g. a named phonk/montage producer's own channel uploading their own edit/slowed-reverb version)
+
+VERIFICATION REQUIRED for each candidate before calling it "verified":
+- Title match (accounting for the exact edit/version named, e.g. "Slowed", "Ultra Slowed", "Piano Version" - these are DIFFERENT uploads from the base track and must not be substituted for each other)
+- Artist/uploader match
+- Duration match within a few seconds of the given duration
+- Use the YouTube oEmbed endpoint (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDEO_ID&format=json) to confirm title/author_name for a candidate id. This alone is NOT sufficient to mark "verified" - it only confirms metadata, not that the IFrame player will actually reach a playable state.
+- Where practical, also do a real browser check (e.g. via a Playwright browser navigating to https://www.youtube.com/embed/VIDEO_ID or using the actual IFrame API) to check for embeddability - watch for error codes 101/150/153 (embedding disabled / blocked), confirm the video loads to a playable state.
+
+SOURCE STATUS MODEL - assign exactly one per track:
+- "verified": you found and validated an exact match per the above, confident it is the correct real recording/edit and it embeds successfully.
+- "candidate": you found a plausible match but could not fully verify (e.g. couldn't confirm exact edit version, or couldn't browser-test embeddability, or duration is close but not exact) - explain why in your notes.
+- "unresolved": you could not find a confident match at all, OR the source metadata given is too ambiguous/cropped to search for (e.g. only a title with no artist). Do NOT guess. Do NOT invent an artist, album, or video id. Leave it unresolved rather than attach a wrong recording.
+
+For rows where the prompt explicitly says the album/artist/title is cropped or ambiguous and asks you to "resolve exact credits/edition" - do real research (web search, checking official channels, checking album metadata sites) to try to fill in the missing piece with real, cited confidence. If you cannot find it with real confidence, leave it unresolved and say so - never invent.
+
+OUTPUT FORMAT: a single JSON array, one object per track, in this exact shape:
+[
+  {
+    "row": 11,
+    "title": "exact title as given or corrected with justification",
+    "artists": ["Artist One", "Artist Two"],
+    "album": "album title",
+    "durationSeconds": 231,
+    "dateAdded": "1 week ago",
+    "sourceStatus": "verified" | "candidate" | "unresolved",
+    "youtubeId": "the video id, or null if unresolved",
+    "channelName": "the uploading channel name, or null",
+    "verificationNotes": "what you checked and how confident you are - be specific and honest, cite what you actually found"
+  },
+  ...
+]
+
+Include EVERY row assigned to you below, even if unresolved (with youtubeId: null and sourceStatus: "unresolved"). Do not skip any row.
+
+Write the JSON array to this exact file path (nothing else, no markdown wrapper, no commentary outside the file):
+TRACKS TO RESOLVE (rows 56-70):
+
+56. "Golden Brown" - Artist: The Stranglers - Album: Golden Brown - Duration: 3:26 - dateAdded: "4 Jun 2026"
+
+57. "LAST CHANCE FUNK" - Artist: TEENWXVE - Album: LAST CHANCE FUNK - Duration: 1:22 - dateAdded: "4 Jun 2026"
+
+58. "LAST CHANCE FUNK - Slowed Version" - Artist: TEENWXVE - Album: LAST CHANCE FUNK - Duration: 1:35 - dateAdded: "4 Jun 2026"
+    Note: rows 57/58 are two DIFFERENT edits of the same underlying track - resolve each to its own distinct correct upload, do not reuse one video id for both.
+
+59. "Arcano - Slowed" - Artists: Flame Runner, Dj Samir - Album: Arcano - Duration: 1:34 - dateAdded: "2 Jun 2026"
+
+60. "Arcano" - Artists: Flame Runner, Dj Samir - Album: Arcano - Duration: 1:26 - dateAdded: "2 Jun 2026"
+    Note: rows 59/60 are two DIFFERENT edits of the same underlying track - resolve each to its own distinct correct upload, do not reuse one video id for both.
+
+61. "Softcore" - Artist: The Neighbourhood - Album visible as: "Hard To Imagine The Neigh..." (cropped) - Duration: 3:26 - dateAdded: "1 Jun 2026"
+    Resolve the exact complete album title via real research (this is a well-known The Neighbourhood album/mixtape).
+
+62. "MONTAGEM FEARLESS" - Artists: lirvie, DJ eu4oria, DJ FZ DA ZN, Matra! - Album: MONTAGEM FEARLESS - Duration: 1:48 - dateAdded: "1 Jun 2026"
+
+63. "Automotivo Blindado" - Album: Automotivo Blindado - Duration: 3:46 - dateAdded: "28 May 2026"
+    Artist metadata was cropped/not visible in the source screenshot. Resolve the exact artist(s) via real research before attempting source verification. If you cannot confidently resolve the artist, leave unresolved rather than guessing.
+
+64. "Phonk Automotivo Blindado - Slowed & ..." (title itself is cropped) - Visible artists: "DJ Rossini ZS, DJ MENOR DA Z.O, MC Zudo ..." (also cropped, likely more credits) - Duration: 4:55 - dateAdded: "28 May 2026"
+    Resolve the complete exact title and full credit list via real research. If you cannot confidently resolve both, leave unresolved rather than guessing.
+
+65. "MONTAGEM CEINTA - Slowed" - Artist: Atic - Album: MONTAGEM CEINTA - Duration: 1:30 - dateAdded: "24 May 2026"
+
+66. "MONTAGEM CEINTA" - Artist: Atic - Album: MONTAGEM CEINTA - Duration: 1:16 - dateAdded: "24 May 2026"
+    Note: rows 65/66 are two DIFFERENT edits of the same underlying track - resolve each to its own distinct correct upload, do not reuse one video id for both.
+
+67. "Udaarian" - Artist: Satinder Sartaaj - Album: Seasons of Sartaaj - Duration: 5:42 - dateAdded: "9 May 2026"
+
+68. "LUZ DE VAPOR - Super Slowed" - Visible artists: "BOOTY LEAK, NTPV, GodDamn, Phonk King, M..." (cropped, likely more credits) - Album: LUZ DE VAPOR - Duration: 1:56 - dateAdded: "9 May 2026"
+    Resolve the complete credit list via real research. If you cannot confidently resolve it fully, leave unresolved rather than guessing the missing name(s).
+
+69. "KLYN - Slowed" - Artists: WARMANE, Habazane, viralune, TRXSHBXY - Album: KLYN - Duration: 1:20 - dateAdded: "9 May 2026"
+
+70. "Breathe" - Artist: Olly Alexander (Years & Years) - Album: Take Shelter - Duration: 3:53 - dateAdded: "9 May 2026"
+
+Write your output to: C:\Users\shubh\Projects\auralis\.audit\p4b-result-56-70.json
+C:\Users\shubh\Projects\auralis\.audit\p4b-result-56-70.json

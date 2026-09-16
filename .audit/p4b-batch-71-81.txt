@@ -1,0 +1,30 @@
+TRACKS TO RESOLVE (rows 71-81):
+
+71. "X-COOL! - Slowed" - Artists: tienanh109, HDN, MC K3 - Album: X-COOL! - Duration: 1:55 - dateAdded: "9 May 2026"
+
+72. "Succession (Main Title Theme)" - Album visible as: "Succession: Season 1 (HBO ...)" (cropped) - Duration: 1:42 - dateAdded: "9 May 2026"
+    Artist was not sufficiently visible in the source screenshot. Resolve the exact official composer/artist and complete album title via real research (this is the HBO series "Succession" theme, composed by Nicholas Britell) before attempting source verification.
+
+73. "prince of egypt - Slowed Down" - Artist: Mofe. - Album visible: "prince of egypt (Slowed Do...)" (cropped) - Duration: 2:34 - dateAdded: "9 May 2026"
+    Resolve the exact complete album/version title via real research.
+
+74. "On My Way" - Visible artists: "Alan Walker, Sabrina Carp..." (cropped, likely more credits) - Album: On My Way - Duration: 3:13 - dateAdded: "9 May 2026"
+    Resolve the complete exact artist credit list via real research (this is a well-known Alan Walker collaboration - likely also features Farruko).
+
+75. "Esse Não é Meu Fim" - Artist: Preet - Album: Esse Não é Meu Fim - Duration: 1:21 - dateAdded: "9 May 2026"
+
+76. "Dracula" - Artist: Tame Impala - Album: Dracula - Duration: 3:25 - dateAdded: "9 May 2026"
+
+77. "MONTAGEM ALQUIMIA - SLOWED" - Artists: h6itam, n7san7os, Mc Menor Do Alvorada - Album: MONTAGEM ALQUIMIA - Duration: 1:53 - dateAdded: "9 May 2026"
+
+78. "MONTAGEM PEGADORA - Slowed" - Artists: Rubikdice, Chilx, WAA - Album: MONTAGEM PEGADORA - Duration: 1:42 - dateAdded: "9 May 2026"
+
+79. "MONTAGEM CONTAGION - Ultra Slowed" - Artists: SXXIKSER, weezyrsx, Matra! - Album: MONTAGEM CONTAGION - Duration: 1:38 - dateAdded: "9 May 2026"
+
+80. "MONTAGEM FEARLESS - Ultra Slowed" - Artists: lirvie, DJ eu4oria, DJ FZ DA ZN, Matra! - Album: MONTAGEM FEARLESS - Duration: 2:32 - dateAdded: "9 May 2026"
+    Note: this is a different edit from row 62 ("MONTAGEM FEARLESS", 1:48, no edit suffix) - resolve to its own distinct correct upload, do not reuse the same video id.
+
+81. "MONTAGEM ARCANO" - Only the title was visible in the supplied source screenshot; no artist, album, duration, or date is known.
+    Try to resolve artist/album/version/duration through reliable, exact, real research if you can find a confident match (search variations of "MONTAGEM ARCANO" on YouTube/music metadata sites). If confidence is insufficient given how little source information exists, leave this fully unresolved (sourceStatus: "unresolved", youtubeId: null) rather than inventing any detail. This one is explicitly allowed and expected to stay unresolved if you can't find a confident match - do not force a result.
+
+Write your output to: C:\Users\shubh\Projects\auralis\.audit\p4b-result-71-81.json

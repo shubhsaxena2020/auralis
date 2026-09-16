@@ -18,6 +18,28 @@ test("all songs is a first-class catalog surface and the reference snapshot is n
   await expect(page.getByRole("button", { name: /Sunburn/ })).toBeVisible();
 });
 
+test("home Recently Added surfaces the expanded real catalog", async ({ page }) => {
+  await page.goto("/");
+
+  const shelf = page.getByRole("heading", { name: "Recently Added" }).locator("..");
+  await expect(shelf.getByText("MONTAGEM ROOMLOST - Slowed", { exact: true })).toBeVisible();
+  await expect(shelf.getByText("Get High", { exact: true })).toHaveCount(0);
+});
+
+test("the resolved batch expands All Songs and keeps unresolved sources unplayable", async ({ page }) => {
+  await page.goto("/collection/songs");
+
+  await expect(page.getByText("Every track currently available in Auralis · 123 songs")).toBeVisible();
+
+  const unresolved = page.getByRole("button", { name: /11 Get High/ });
+  await expect(unresolved).toHaveAttribute("aria-disabled", "true");
+  await expect(unresolved).toContainText("Source not matched yet");
+
+  const candidate = page.getByRole("button", { name: /QUE PASA - Slowed/ });
+  await expect(candidate).toHaveAttribute("aria-disabled", "true");
+  await expect(candidate).toContainText("Source not matched yet");
+});
+
 test("the archived reference snapshot remains directly reachable but redirects to Liked Songs", async ({ page }) => {
   await page.goto("/playlist/reference-liked-songs");
   await expect(page).toHaveURL(/\/collection\/tracks/);
@@ -59,6 +81,7 @@ test("ASCII transliteration search matches the Cyrillic catalog title", async ({
 
 test("versioned liked seeds are deduplicated and do not restore a later unlike", async ({ page }) => {
   await page.addInitScript(() => {
+    if (sessionStorage.getItem("p4a-migration-fixture")) return;
     localStorage.setItem(
       "auralis-library",
       JSON.stringify({
@@ -66,6 +89,7 @@ test("versioned liked seeds are deduplicated and do not restore a later unlike",
         version: 0,
       })
     );
+    sessionStorage.setItem("p4a-migration-fixture", "1");
   });
   await page.goto("/collection/tracks");
   await expect(page.getByRole("button", { name: /Sunburn/ }).getByRole("button", { name: "Unlike" })).toBeVisible();
@@ -76,12 +100,64 @@ test("versioned liked seeds are deduplicated and do not restore a later unlike",
   }).toBe(1);
   const seededState = await page.evaluate(() => JSON.parse(localStorage.getItem("auralis-library") ?? "{}").state);
   expect(seededState.catalogSeedVersion).toBe(1);
-  expect(seededState.likedSeedVersion).toBe(1);
+  expect(seededState.likedSeedVersion).toBe(2);
   expect(new Set(seededState.likedTrackIds).size).toBe(seededState.likedTrackIds.length);
 
   await page.getByRole("button", { name: /Sunburn/ }).getByRole("button", { name: "Unlike" }).click();
+  await expect.poll(async () => {
+    const raw = await page.evaluate(() => localStorage.getItem("auralis-library"));
+    return raw ? JSON.parse(raw).state?.likedTrackIds ?? [] : [];
+  }).not.toContain("rt1");
   await page.reload();
+  await page.goto("/collection/songs");
   await expect(page.getByRole("button", { name: /Sunburn/ }).getByRole("button", { name: "Like" })).toBeVisible();
+});
+
+test("version 2 liked seeds are idempotent and do not restore a later unlike", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("p4b-migration-fixture")) return;
+    localStorage.setItem(
+      "auralis-library",
+      JSON.stringify({
+        state: { catalogSeedVersion: 1, likedSeedVersion: 1, likedTrackIds: ["rt1", "rt1"], recentlyPlayed: [], searchHistory: [] },
+        version: 0,
+      })
+    );
+    sessionStorage.setItem("p4b-migration-fixture", "1");
+  });
+  await page.goto("/collection/tracks");
+
+  const newSeed = page.getByRole("button", { name: /MONTAGEM ROOMLOST/ });
+  await expect(newSeed.getByRole("button", { name: "Unlike" })).toBeVisible();
+
+  await expect.poll(async () => {
+    const raw = await page.evaluate(() => localStorage.getItem("auralis-library"));
+    const state = raw ? JSON.parse(raw).state : undefined;
+    return {
+      catalogSeedVersion: state?.catalogSeedVersion,
+      likedSeedVersion: state?.likedSeedVersion,
+      likedTrackIds: state?.likedTrackIds ?? [],
+    };
+  }).toMatchObject({ catalogSeedVersion: 1, likedSeedVersion: 2 });
+
+  const migratedState = await page.evaluate(() => JSON.parse(localStorage.getItem("auralis-library") ?? "{}").state);
+  expect(new Set(migratedState.likedTrackIds).size).toBe(migratedState.likedTrackIds.length);
+  expect(migratedState.likedTrackIds).toContain("rt12");
+
+  await newSeed.getByRole("button", { name: "Unlike" }).click();
+  await expect.poll(async () => {
+    const raw = await page.evaluate(() => localStorage.getItem("auralis-library"));
+    return raw ? JSON.parse(raw).state?.likedTrackIds ?? [] : [];
+  }).not.toContain("rt12");
+  const unlikedState = await page.evaluate(() => JSON.parse(localStorage.getItem("auralis-library") ?? "{}").state);
+  expect(unlikedState.likedSeedVersion).toBe(2);
+  await page.reload();
+  await page.goto("/collection/songs");
+  await expect(page.getByRole("button", { name: /MONTAGEM ROOMLOST/ }).getByRole("button", { name: "Like" })).toBeVisible();
+
+  const reloadedState = await page.evaluate(() => JSON.parse(localStorage.getItem("auralis-library") ?? "{}").state);
+  expect(new Set(reloadedState.likedTrackIds).size).toBe(reloadedState.likedTrackIds.length);
+  expect(reloadedState.likedTrackIds).not.toContain("rt12");
 });
 
 

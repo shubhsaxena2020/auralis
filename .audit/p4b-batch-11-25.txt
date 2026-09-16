@@ -1,0 +1,36 @@
+TRACKS TO RESOLVE (rows 11-25):
+
+11. "Get High" - Artist: Narek - Album: Get High - Duration: 3:51 - dateAdded: "1 week ago"
+    IMPORTANT: an earlier attempt to resolve this track (with no artist known) failed and was left unresolved. A newer source screenshot confirms the artist is "Narek". Search specifically for "Get High" by "Narek", approximately 3:51 duration.
+
+12. "MONTAGEM ROOMLOST - Slowed" - Artist: LXSTFFACE - Album: MONTAGEM ROOMLOST - Duration: 1:12 - dateAdded: "1 week ago"
+
+13. "Hard efect center" - Artist: Onaganganmue - Album: Hard efect center - Duration: 1:32 - dateAdded: "2 weeks ago"
+    Preserve the visible spelling ("Hard efect center", "Onaganganmue") unless you find reliable exact source metadata proving a correction - note any correction explicitly.
+
+14. "EXTINCTIO - SLOWED & REVERBED" - Artists: NEOVERS, DJ Zarek - Album: EXTINCTIO - Duration: 1:46 - dateAdded: "2 weeks ago"
+
+15. "crush" - Artist: 2hollis - Album: boy - Duration: 2:26 - dateAdded: "2 weeks ago"
+
+16. "SUPERSÓNICO (Slowed)" - Artists: -Prey, ZMAJOR - Album: SUPERSÓNICO - Duration: 1:42 - dateAdded: "2 weeks ago"
+
+17. "Love Story - Piano Version" - Artist: Pianura - Duration: 2:11 - dateAdded: "3 weeks ago"
+
+18. "MONTAGEM TENTANA" - Artists: OTVphonk, ZERTAL - Album: MONTAGEM TENTANA - Duration: 1:02 - dateAdded: "3 weeks ago"
+
+19. "JESTER FUNK" - Artists: bear bear & friends, Gill Chang - Album: JESTER FUNK - Duration: 0:59 - dateAdded: "3 weeks ago"
+
+20. "MTG DIABÓLICA" - Artists: DJ SXD, notdjfake - Album: MTG DIABÓLICA - Duration: 1:42 - dateAdded: "3 weeks ago"
+
+21. "COOOK PARDON" - Artists: xxxdlor, Vizioner, DedSec - Album: COOOK PARDON - Duration: 1:32 - dateAdded: "3 weeks ago"
+
+22. "MONTAGEM GUERREIRO" - Artists: Avenxir, SUNJI - Album: MONTAGEM GUERREIRO - Duration: 1:06 - dateAdded: "3 weeks ago"
+
+23. "SEM DEMORA - Ultra Slowed" - Artists: Dj Samir, MXXNAVRA, SIXTINAGER - Album: SEM DEMORA - Duration: 2:10 - dateAdded: "3 weeks ago"
+
+24. "Hijo de la Luna - Piano Version" - Artist: Penquin Piano - Album: If I Am With You - Duration: 1:45 - dateAdded: "3 weeks ago"
+
+25. "Hijo de la Luna" - Artist: Mecano - Album visible as: "Entre el Cielo y el Suelo (...)" (cropped) - Duration: 4:19 - dateAdded: "3 weeks ago"
+    Resolve the exact, complete album edition/title this cropped text refers to (Mecano's well-known album "Entre el Cielo y el Suelo") via real research before finalizing.
+
+Write your output to: C:\Users\shubh\Projects\auralis\.audit\p4b-result-11-25.json

@@ -1,0 +1,17 @@
+You are doing a cold, independent adversarial review of a just-completed catalog expansion in the Auralis music web app (Next.js/React/TypeScript/Zustand) at this working directory. Do not trust .audit/codex-p4b-integration.md as fact - independently verify by reading the actual diff (git log --oneline -5, git show HEAD if committed, or git diff if not) and running real commands and real browser reproductions.
+
+CONTEXT: A prior pass added 71 new tracks (rows 11-81 of a user-supplied manifest) to the existing real-track catalog in src/lib/real-tracks.ts, bumped a versioned `likedSeedVersion` migration in src/stores/library-store.ts from 1 to 2 to seed the 63 confirmed-playable tracks into Liked Songs, and extended tests/catalog-reconstruction.spec.ts. 63 tracks are marked source.verified=true (playable), 2 are "candidate" (unplayable, real YouTube ids but unconfirmed embeddability), and 6 are fully unresolved (unplayable, some with no youtube id at all). The authoritative research/verification dataset this was built from is at .audit/p4b-final.json.
+
+ADVERSARIAL CHECKS TO RUN FOR REAL:
+1. Migration correctness: simulate a user at catalogSeedVersion=1/likedSeedVersion=1 with an existing like (e.g. "rt2") in localStorage, load the app, confirm likedSeedVersion becomes 2, the existing like survives, all 63 new verified ids get added, no duplicates. Then unlike one of the newly-seeded tracks and reload - confirm it stays unliked (not resurrected).
+2. Spot-check at least 8 different newly "verified" tracks by actually clicking Play on them in a real browser and confirming: exactly one YouTube iframe exists, the Now Playing title matches, and playback actually starts (isPlaying true / pause button visible). Include at least one multi-artist track and one non-Latin-script title if any exist in the new batch.
+3. Confirm both "candidate" tracks and all 6 "unresolved" tracks show as disabled/unplayable everywhere they appear (All Songs, their album page, search) - clicking them must not start playback.
+4. Confirm the single-active-provider and single-YouTube-iframe invariants still hold under rapid track-switching across a mix of old catalog tracks, new real tracks, and demo tracks.
+5. Check for any track/artist/album id collisions between the new batch and the existing catalog (demo tracks al1-al9, original real tracks rt1-rt10) - duplicate ids would silently corrupt lookups.
+6. Confirm Search, All Songs, Home's Recently Added shelf, and the playlist Add-to-Playlist picker all genuinely include tracks from the new batch (not just the count going up, but real names appearing in each surface).
+
+Run for real and report exact output: npx tsc --noEmit, npm run lint, npm run build, npx playwright test.
+
+If you find genuine, reproducible bugs, fix them directly (small, surgical fixes only). Re-run the four commands plus your specific reproduction to confirm the fix holds. If something is a false alarm after live reproduction, say so explicitly.
+
+Do not re-research any track's YouTube source or change any sourceStatus - that data is authoritative from .audit/p4b-final.json. Do not touch .audit/. Write your findings to .audit/codex-p4b-review.md, each with REPRODUCED AND FIXED / COULD NOT REPRODUCE / FALSE ALARM and real evidence.

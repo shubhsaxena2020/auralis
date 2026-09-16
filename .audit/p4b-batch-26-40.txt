@@ -1,0 +1,35 @@
+TRACKS TO RESOLVE (rows 26-40):
+
+26. "Breakin' Dishes" - Artist: Rihanna - Album visible as: "Good Girl Gone Bad: Reloaded (...)" (cropped) - Duration: 3:20 - dateAdded: "3 weeks ago"
+    Resolve the exact, complete edition title via real research (Rihanna's "Good Girl Gone Bad: Reloaded").
+
+27. "Fuera Del Planeta" - Artists: Randy Nota Loca, Eloy - Album: Fuera Del Planeta - Duration: 3:42 - dateAdded: "3 weeks ago"
+
+28. "SON6FORMYD34TH - Fatal Slowed" - Artists: STAKILLAZ, DISGRACEMODE - Album: SON6FORMYD34TH - Duration: 1:58 - dateAdded: "3 weeks ago"
+
+29. "TOMA NO CU (Maria Gasolina) - Slowed" - Artists: DJ EXE, CACAU CHUU - Duration: 1:42 - dateAdded: "3 weeks ago"
+
+30. "Iss Tarah" - Artists: Chaar Diwaari, Sonu Nigam - Album: Iss Tarah - Duration: 5:23 - dateAdded: "16 Aug 2026"
+
+31. "One Dance" - Artists: Drake, Wizkid, Kyla - Album: Views - Duration: 2:53 - dateAdded: "15 Aug 2026"
+
+32. "Pardon My French" - Artist visible as: "Chalentia cheriel" - Album: Pardon My French - Duration: 2:38 - dateAdded: "15 Aug 2026"
+    Preserve the visible metadata unless you find reliable exact-source metadata proving a correction - note any correction explicitly.
+
+33. "Say My Name" - Artists: David Guetta, Bebe Rexha, J Balvin - Album: 7 - Duration: 3:18 - dateAdded: "14 Aug 2026"
+
+34. "Never a Lame" - Artist: Duy Tu - Album: Never a Lame - Duration: 2:56 - dateAdded: "11 Aug 2026"
+
+35. "Waiting For Love - Sped Up" - Artist: RenOwned - Album: Waiting For Love - Duration: 3:12 - dateAdded: "11 Aug 2026"
+
+36. "One of a Kind" - Artist: Duy Tu - Album: One of a Kind - Duration: 2:03 - dateAdded: "11 Aug 2026"
+
+37. "AKAI - Slowed" - Artists: UdieNnx, HXVSAGE, Mc Luizinho - Album: UDIXSTATE - Duration: 1:36 - dateAdded: "11 Aug 2026"
+
+38. "MONTAGEM OSCURIDA" - Artists: RVNGE, Dhruv Vajasi - Album: MONTAGEM OSCURIDA - Duration: 1:51 - dateAdded: "11 Aug 2026"
+
+39. "MONTAGEM BLACKOUT" - Artists: ALZO, PHONYMANE, Paizo - Album: MONTAGEM BLACKOUT - Duration: 1:08 - dateAdded: "11 Aug 2026"
+
+40. "MONTAGEM SLAUGHTER" - Artists: -Prey, PLAYA SSK, ken2ckky, vxn rsh - Album: MONTAGEM SLAUGHTER - Duration: 1:50 - dateAdded: "11 Aug 2026"
+
+Write your output to: C:\Users\shubh\Projects\auralis\.audit\p4b-result-26-40.json
