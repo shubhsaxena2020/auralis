@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Heart, Home, Library, ListMusic, Plus, Search, Settings } from "lucide-react";
-import { playlists as demoPlaylists } from "@/lib/demo-data";
+import { demoPlaylists } from "@/lib/demo-data";
 import { useLibraryStore } from "@/stores/library-store";
 import { useLibraryHydrated } from "@/lib/use-library-hydrated";
 
@@ -14,11 +14,18 @@ const NAV = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const hydrated = useLibraryHydrated();
   const userPlaylists = useLibraryStore((s) => s.userPlaylists);
   const createPlaylist = useLibraryStore((s) => s.createPlaylist);
 
-  const visible = [...(hydrated ? userPlaylists : []), ...demoPlaylists];
+  const visibleUserPlaylists = hydrated ? userPlaylists : [];
+
+  function createAndOpenPlaylist() {
+    const nextNumber = visibleUserPlaylists.length + 1;
+    const id = createPlaylist(`My Playlist #${nextNumber}`);
+    router.push(`/playlist/${id}`);
+  }
 
   return (
     <aside
@@ -58,7 +65,7 @@ export function Sidebar() {
           <button
             type="button"
             aria-label="Create playlist"
-            onClick={() => createPlaylist("My Playlist")}
+            onClick={createAndOpenPlaylist}
             className="rounded-full p-1.5 text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]"
           >
             <Plus size={18} />
@@ -75,7 +82,16 @@ export function Sidebar() {
             </span>
             Liked Songs
           </Link>
-          {visible.map((p) => (
+          <Link
+            href="/collection/songs"
+            className="flex items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[var(--surface-elevated)]">
+              <ListMusic size={16} />
+            </span>
+            All Songs
+          </Link>
+          {visibleUserPlaylists.map((p) => (
             <Link
               key={p.id}
               href={`/playlist/${p.id}`}
@@ -87,6 +103,25 @@ export function Sidebar() {
               <span className="truncate">{p.title}</span>
             </Link>
           ))}
+          <details className="mt-3 border-t border-[var(--border)] pt-2">
+            <summary className="cursor-pointer px-2 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+              Auralis Originals
+            </summary>
+            <div className="mt-1 flex flex-col gap-0.5">
+              {demoPlaylists.map((p) => (
+                <Link
+                  key={p.id}
+                  href={`/playlist/${p.id}`}
+                  className="flex items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[var(--surface-elevated)]">
+                    <ListMusic size={16} />
+                  </span>
+                  <span className="truncate">{p.title}</span>
+                </Link>
+              ))}
+            </div>
+          </details>
         </nav>
       </div>
     </aside>

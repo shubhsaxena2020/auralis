@@ -28,7 +28,7 @@ test("clear button empties the query and returns to browse state", async ({ page
   await box.fill("Nine Rivers");
   await page.getByRole("button", { name: "Clear search" }).click();
   await expect(box).toHaveValue("");
-  await expect(page.getByRole("heading", { name: "Browse all" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Explore the local catalog" })).toBeVisible();
 });
 
 test("rapid changing queries do not leave stale results", async ({ page }) => {

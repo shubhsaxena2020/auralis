@@ -162,6 +162,7 @@ function NowPlayingContent() {
           <button
             type="button"
             aria-label={isLiked ? "Unlike" : "Like"}
+            aria-pressed={isLiked}
             onClick={() => toggleLike(track.id)}
             className="-m-2 shrink-0 p-2 text-[var(--text-secondary)] hover:text-[var(--accent)]"
           >

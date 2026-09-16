@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { MediaCard } from "@/components/MediaCard";
 import { TrackRow } from "@/components/TrackRow";
-import { categories, searchAll } from "@/lib/demo-data";
+import { demoPlaylists, searchAll } from "@/lib/demo-data";
 import { usePlayerStore } from "@/stores/player-store";
 import { useLibraryStore } from "@/stores/library-store";
 import { useLibraryHydrated } from "@/lib/use-library-hydrated";
@@ -25,11 +25,11 @@ export default function SearchPage() {
     return () => clearTimeout(id);
   }, [query]);
 
-  useEffect(() => {
-    const trimmed = debounced.trim();
+  function completeSearch(value: string) {
+    const trimmed = value.trim();
     if (trimmed.length > 1) addSearchHistory(trimmed);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debounced]);
+    setDebounced(trimmed);
+  }
 
   const results = debounced.trim() ? searchAll(debounced) : null;
   const hasResults = Boolean(
@@ -39,7 +39,7 @@ export default function SearchPage() {
 
   return (
     <div className="flex flex-col gap-6 pt-4">
-      <div className="relative max-w-xl">
+      <form className="relative max-w-xl" onSubmit={(e) => { e.preventDefault(); completeSearch(query); }}>
         <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" />
         <input
           ref={inputRef}
@@ -62,7 +62,7 @@ export default function SearchPage() {
             <X size={18} />
           </button>
         )}
-      </div>
+      </form>
 
       {!results && (
         <>
@@ -79,7 +79,10 @@ export default function SearchPage() {
                   <button
                     key={q}
                     type="button"
-                    onClick={() => setQuery(q)}
+                    onClick={() => {
+                      setQuery(q);
+                      completeSearch(q);
+                    }}
                     className="rounded-full bg-[var(--surface-elevated)] px-3 py-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
                     {q}
@@ -89,16 +92,19 @@ export default function SearchPage() {
             </section>
           )}
           <section className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold">Browse all</h2>
+            <h2 className="text-lg font-semibold">Explore the local catalog</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-              {categories.map((c) => (
+              {demoPlaylists.map((playlist) => (
                 <button
-                  key={c.id}
+                  key={playlist.id}
                   type="button"
-                  onClick={() => setQuery(c.title)}
+                  onClick={() => {
+                    setQuery(playlist.title);
+                    completeSearch(playlist.title);
+                  }}
                   className="aspect-[2/1] rounded-[var(--radius-md)] bg-[var(--surface-elevated)] p-4 text-left text-lg font-semibold hover:bg-[var(--surface)]"
                 >
-                  {c.title}
+                  {playlist.title}
                 </button>
               ))}
             </div>

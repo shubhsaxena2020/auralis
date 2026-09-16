@@ -20,6 +20,7 @@ export type Track = {
   trackNumber: number;
   source: TrackSource;
   dateAdded?: string; // seeded display string for showcase rows, e.g. "2 days ago"
+  dateAddedTimestamp?: number; // sortable counterpart to dateAdded
 };
 
 export type Album = {
@@ -65,7 +66,8 @@ export type QueueSourceContext = {
 
 // What a given playback source actually allows. The UI reads this instead of
 // assuming every control works everywhere — e.g. YouTube Showcase Mode
-// requires a visible player and has no separate volume API of its own.
+// requires a visible player while its volume is delegated to the official
+// IFrame Player API.
 export type PlaybackCapabilities = {
   canSeek: boolean;
   canSetVolume: boolean;
@@ -75,6 +77,6 @@ export type PlaybackCapabilities = {
 
 export const CAPABILITIES: Record<TrackSourceProvider, PlaybackCapabilities> = {
   demo: { canSeek: true, canSetVolume: true, requiresVisiblePlayer: false, externalAttributionRequired: false },
-  youtube: { canSeek: true, canSetVolume: false, requiresVisiblePlayer: true, externalAttributionRequired: true },
+  youtube: { canSeek: true, canSetVolume: true, requiresVisiblePlayer: true, externalAttributionRequired: true },
   spotify: { canSeek: true, canSetVolume: true, requiresVisiblePlayer: false, externalAttributionRequired: true },
 };

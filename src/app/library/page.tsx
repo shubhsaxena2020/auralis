@@ -1,10 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Heart, Plus, Search } from "lucide-react";
-import { albums, artists, playlists as demoPlaylists } from "@/lib/demo-data";
+import { albums, artists, getAlbum, getTrack, normalizeSearchText } from "@/lib/demo-data";
 import { coverDataUri } from "@/lib/cover";
 import { useLibraryStore } from "@/stores/library-store";
 import { useLibraryHydrated } from "@/lib/use-library-hydrated";
@@ -14,6 +15,7 @@ type Filter = "all" | "playlists" | "artists" | "albums";
 const EMPTY: never[] = [];
 
 export default function LibraryPage() {
+  const router = useRouter();
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const hydrated = useLibraryHydrated();
@@ -25,12 +27,20 @@ export default function LibraryPage() {
   const savedAlbumIds = hydrated ? savedAlbumIdsRaw : EMPTY;
   const createPlaylist = useLibraryStore((s) => s.createPlaylist);
 
+  function createAndOpenPlaylist() {
+    const id = createPlaylist(`My Playlist #${userPlaylists.length + 1}`);
+    router.push(`/playlist/${id}`);
+  }
+
   const items = useMemo(() => {
     const list: { id: string; type: "playlist" | "artist" | "album" | "liked"; title: string; subtitle: string; coverSeed: string; href: string; round?: boolean }[] = [];
     if (filter === "all" || filter === "playlists") {
       list.push({ id: "liked", type: "liked", title: "Liked Songs", subtitle: "Playlist", coverSeed: "liked", href: "/collection/tracks" });
-      for (const p of [...userPlaylists, ...demoPlaylists]) {
-        list.push({ id: p.id, type: "playlist", title: p.title, subtitle: p.editable ? "Your playlist" : "Playlist", coverSeed: p.coverSeed, href: `/playlist/${p.id}` });
+      list.push({ id: "all-songs", type: "playlist", title: "All Songs", subtitle: "Full catalog", coverSeed: "all-songs", href: "/collection/songs" });
+      for (const p of userPlaylists) {
+        const firstTrack = getTrack(p.trackIds[0]);
+        const firstAlbum = firstTrack ? getAlbum(firstTrack.albumId) : undefined;
+        list.push({ id: p.id, type: "playlist", title: p.title, subtitle: "Your playlist", coverSeed: firstAlbum?.coverSeed ?? p.coverSeed, href: `/playlist/${p.id}` });
       }
     }
     if (filter === "all" || filter === "artists") {
@@ -43,8 +53,8 @@ export default function LibraryPage() {
         list.push({ id: a.id, type: "album", title: a.title, subtitle: "Album", coverSeed: a.coverSeed, href: `/album/${a.id}` });
       }
     }
-    const q = query.trim().toLowerCase();
-    return q ? list.filter((i) => i.title.toLowerCase().includes(q)) : list;
+    const q = normalizeSearchText(query);
+    return q ? list.filter((i) => normalizeSearchText(i.title).includes(q)) : list;
   }, [filter, query, userPlaylists, followedArtistIds, savedAlbumIds]);
 
   return (
@@ -53,7 +63,7 @@ export default function LibraryPage() {
         <h1 className="text-2xl font-bold tracking-tight">Your Library</h1>
         <button
           type="button"
-          onClick={() => createPlaylist("My Playlist")}
+          onClick={createAndOpenPlaylist}
           className="flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-3 py-1.5 text-sm font-medium hover:bg-[var(--border)]"
         >
           <Plus size={16} /> New Playlist
@@ -70,7 +80,7 @@ export default function LibraryPage() {
               filter === f ? "bg-[var(--accent)] text-[var(--accent-contrast)]" : "bg-[var(--surface-elevated)] text-[var(--text-secondary)]"
             }`}
           >
-            {f}
+            {f === "all" ? "All" : f === "playlists" ? "Playlists" : f === "artists" ? "Followed artists" : "Saved albums"}
           </button>
         ))}
         <div className="relative ml-auto">
@@ -108,6 +118,15 @@ export default function LibraryPage() {
           </li>
         ))}
       </ul>
+
+      {filter === "all" && (
+        <details className="rounded-[var(--radius-md)] border border-[var(--border)] p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+            Auralis Originals · browse the built-in demo playlists
+          </summary>
+          <p className="mt-3 text-sm text-[var(--text-muted)]">These playlists are part of the demo catalog, not your library.</p>
+        </details>
+      )}
     </div>
   );
 }

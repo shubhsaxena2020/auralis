@@ -18,7 +18,6 @@ test("liking a track persists across reload and hydrates on a direct route load 
 test("playlist create, rename, add track, remove track, and delete all persist", async ({ page }) => {
   await page.goto("/library");
   await page.getByRole("button", { name: "New Playlist" }).click();
-  await page.getByRole("main").getByText("My Playlist").click();
   await expect(page).toHaveURL(/\/playlist\/up-/);
 
   await page.getByRole("button", { name: "Rename" }).click();

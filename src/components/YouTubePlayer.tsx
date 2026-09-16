@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "@/stores/player-store";
+import { useLibraryStore } from "@/stores/library-store";
 import { loadYouTubeIframeApi } from "@/lib/youtube-api";
 
 // Owns the single official YouTube IFrame Player instance. Only ever
@@ -15,6 +16,8 @@ export function YouTubePlayer({ videoId }: { videoId: string }) {
   const readyRef = useRef(false);
   const generationRef = useRef(0);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
+  const volume = usePlayerStore((s) => s.volume);
+  const muted = usePlayerStore((s) => s.muted);
   const seekRequest = usePlayerStore((s) => s.seekRequest);
   const setIsPlaying = usePlayerStore((s) => s.setIsPlaying);
   const setProgress = usePlayerStore((s) => s.setProgress);
@@ -22,6 +25,7 @@ export function YouTubePlayer({ videoId }: { videoId: string }) {
   const setError = usePlayerStore((s) => s.setError);
   const clearSeekRequest = usePlayerStore((s) => s.clearSeekRequest);
   const onTrackEnded = usePlayerStore((s) => s.onTrackEnded);
+  const pushRecentlyPlayed = useLibraryStore((s) => s.pushRecentlyPlayed);
 
   // Create/replace the player whenever the video id changes.
   useEffect(() => {
@@ -42,6 +46,15 @@ export function YouTubePlayer({ videoId }: { videoId: string }) {
             readyRef.current = true;
             const duration = playerRef.current?.getDuration() ?? 0;
             if (duration > 0) setDuration(duration);
+            const player = playerRef.current;
+            if (player) {
+              const playerState = usePlayerStore.getState();
+              player.setVolume(Math.round((playerState.muted ? 0 : playerState.volume) * 100));
+              if (playerState.muted || playerState.volume === 0) player.mute();
+              else player.unMute();
+            }
+            const activeTrackId = usePlayerStore.getState().currentTrackId;
+            if (activeTrackId) pushRecentlyPlayed(activeTrackId);
             if (usePlayerStore.getState().isPlaying) {
               playerRef.current?.playVideo();
             }
@@ -108,6 +121,13 @@ export function YouTubePlayer({ videoId }: { videoId: string }) {
     if (isPlaying) playerRef.current.playVideo();
     else playerRef.current.pauseVideo();
   }, [isPlaying]);
+
+  useEffect(() => {
+    if (!readyRef.current || !playerRef.current) return;
+    playerRef.current.setVolume(Math.round((muted ? 0 : volume) * 100));
+    if (muted || volume === 0) playerRef.current.mute();
+    else playerRef.current.unMute();
+  }, [muted, volume]);
 
   useEffect(() => {
     if (seekRequest === null || !readyRef.current || !playerRef.current) return;

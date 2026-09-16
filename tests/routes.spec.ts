@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-for (const path of ["/album/al1", "/artist/ar1", "/playlist/pl1", "/collection/tracks", "/settings"]) {
+for (const path of ["/album/al1", "/artist/ar1", "/playlist/pl1", "/collection/tracks", "/collection/songs", "/settings"]) {
   test(`direct navigation and hard refresh both work for ${path}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));

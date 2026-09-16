@@ -1,5 +1,5 @@
 import type { Album, Artist, Category, Playlist, Track } from "./types";
-import { realArtists, realAlbums, realTracks, referenceLikedSongsPlaylist } from "./real-tracks";
+import { realArtists, realAlbums, realTracks } from "./real-tracks";
 
 // Original fictional catalog. No real artist, album, or track names are used.
 
@@ -14,7 +14,7 @@ const demoArtists: Artist[] = [
   { id: "ar8", name: "Glass Radio", genre: "Synthwave", coverSeed: "artist-glass-radio", bio: "Glass Radio makes widescreen, nostalgic synth music built for driving at night." },
 ];
 
-function tracksForAlbum(albumId: string, artistId: string, titles: string[], baseDur: number): Track[] {
+function tracksForAlbum(albumId: string, artistId: string, titles: string[], baseDur: number, year: number): Track[] {
   return titles.map((title, i) => {
     const id = `${albumId}-t${i + 1}`;
     return {
@@ -25,6 +25,8 @@ function tracksForAlbum(albumId: string, artistId: string, titles: string[], bas
       duration: baseDur + ((i * 17) % 60) - 20,
       trackNumber: i + 1,
       source: { provider: "demo", id, verified: true },
+      dateAdded: "Auralis original",
+      dateAddedTimestamp: Date.UTC(year, 0, i + 1),
     };
   });
 }
@@ -54,12 +56,12 @@ const albumTrackTitles: Record<string, string[]> = {
 };
 
 const demoTracks: Track[] = demoAlbums.flatMap((a) => {
-  const list = tracksForAlbum(a.id, a.artistId, albumTrackTitles[a.id], 195);
+  const list = tracksForAlbum(a.id, a.artistId, albumTrackTitles[a.id], 195, a.year);
   a.trackIds = list.map((t) => t.id);
   return list;
 });
 
-const demoPlaylists: Playlist[] = [
+export const demoPlaylists: Playlist[] = [
   { id: "pl1", title: "Focus", description: "Steady, low-key tracks for deep work.", coverSeed: "pl-focus", trackIds: ["al1-t1", "al3-t3", "al4-t4", "al2-t3", "al9-t3"] },
   { id: "pl2", title: "Workout", description: "Higher-tempo tracks to keep moving.", coverSeed: "pl-workout", trackIds: ["al9-t1", "al7-t1", "al6-t1", "al5-t1", "al8-t2"] },
   { id: "pl3", title: "Chill", description: "Wind down with these.", coverSeed: "pl-chill", trackIds: ["al4-t1", "al1-t5", "al3-t4", "al2-t4"] },
@@ -72,7 +74,9 @@ const demoPlaylists: Playlist[] = [
 export const artists: Artist[] = [...demoArtists, ...realArtists];
 export const albums: Album[] = [...demoAlbums, ...realAlbums];
 export const tracks: Track[] = [...demoTracks, ...realTracks];
-export const playlists: Playlist[] = [...demoPlaylists, referenceLikedSongsPlaylist];
+// The reference snapshot remains data-owned for direct-route compatibility,
+// but it is intentionally not part of the advertised playlist catalog.
+export const playlists: Playlist[] = [...demoPlaylists];
 
 export const categories: Category[] = [
   { id: "cat1", title: "Focus", coverSeed: "cat-focus", playlistIds: ["pl1"] },
@@ -103,13 +107,31 @@ export function artistTopTracks(artistId: string, limit = 5) {
   return tracks.filter((t) => t.artistId === artistId).slice(0, limit);
 }
 
+const CYRILLIC_TO_LATIN: Record<string, string> = {
+  А: "A", Б: "B", В: "V", Г: "G", Д: "D", Е: "E", Ё: "E", Ж: "Zh", З: "Z", И: "I", Й: "I", К: "K", Л: "L", М: "M",
+  Н: "N", О: "O", П: "P", Р: "R", С: "S", Т: "T", У: "U", Ф: "F", Х: "Kh", Ц: "Ts", Ч: "Ch", Ш: "Sh", Щ: "Shch",
+  Ъ: "", Ы: "Y", Ь: "", Э: "E", Ю: "Yu", Я: "Ya",
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "i", к: "k", л: "l", м: "m",
+  н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch",
+  ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
+};
+
+export function normalizeSearchText(value: string) {
+  return [...value.normalize("NFKD")]
+    .map((character) => CYRILLIC_TO_LATIN[character] ?? character)
+    .join("")
+    .replace(/\p{Mark}/gu, "")
+    .toLocaleLowerCase()
+    .trim();
+}
+
 export function searchAll(query: string) {
-  const q = query.trim().toLowerCase();
+  const q = normalizeSearchText(query);
   if (!q) return { tracks: [], albums: [], artists: [], playlists: [] };
   return {
-    tracks: tracks.filter((t) => t.title.toLowerCase().includes(q) || getArtist(t.artistId)?.name.toLowerCase().includes(q)),
-    albums: albums.filter((a) => a.title.toLowerCase().includes(q) || getArtist(a.artistId)?.name.toLowerCase().includes(q)),
-    artists: artists.filter((a) => a.name.toLowerCase().includes(q)),
-    playlists: playlists.filter((p) => p.title.toLowerCase().includes(q)),
+    tracks: tracks.filter((t) => normalizeSearchText(t.title).includes(q) || normalizeSearchText(getArtist(t.artistId)?.name ?? "").includes(q)),
+    albums: albums.filter((a) => normalizeSearchText(a.title).includes(q) || normalizeSearchText(getArtist(a.artistId)?.name ?? "").includes(q)),
+    artists: artists.filter((a) => normalizeSearchText(a.name).includes(q)),
+    playlists: playlists.filter((p) => normalizeSearchText(p.title).includes(q)),
   };
 }

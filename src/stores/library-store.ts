@@ -4,12 +4,15 @@ import type { Playlist } from "@/lib/types";
 import { REFERENCE_LIKED_TRACK_IDS } from "@/lib/real-tracks";
 
 type LibraryState = {
-  hasSeededReferenceLikes: boolean;
+  catalogSeedVersion: number;
+  likedSeedVersion: number;
+  catalogTrackIds: string[];
   likedTrackIds: string[];
   savedAlbumIds: string[];
   followedArtistIds: string[];
   userPlaylists: Playlist[];
   recentlyPlayed: string[];
+  recentlyPlayedAt: Record<string, string>;
   searchHistory: string[];
 
   toggleLike: (trackId: string) => void;
@@ -31,15 +34,50 @@ type LibraryState = {
   clearSearchHistory: () => void;
 };
 
+const CATALOG_SEED_VERSION = 1;
+const LIKED_SEED_VERSION = 1;
+
+// Versioned seed migrations are append-only. To introduce more default
+// catalog membership or default-liked tracks, bump the matching version and
+// add the new ids under that version. Migrations only walk versions newer
+// than the user's stored version, then deduplicate, so a track removed from
+// the user's library is never re-added by a later render or reload.
+const CATALOG_SEED_IDS_BY_VERSION: Record<number, string[]> = { 1: [] };
+const LIKED_SEED_IDS_BY_VERSION: Record<number, string[]> = { 1: REFERENCE_LIKED_TRACK_IDS };
+let persistMigratedState: ((state: Partial<LibraryState>) => void) | null = null;
+
+function applySeedMigrations(
+  existingIds: string[],
+  storedVersion: number,
+  currentVersion: number,
+  idsByVersion: Record<number, string[]>
+) {
+  const ids = [...new Set(existingIds)];
+  for (let version = Math.max(0, storedVersion) + 1; version <= currentVersion; version++) {
+    for (const id of idsByVersion[version] ?? []) {
+      if (!ids.includes(id)) ids.push(id);
+    }
+  }
+  return ids;
+}
+
 export const useLibraryStore = create<LibraryState>()(
   persist(
-    (set, get) => ({
-      hasSeededReferenceLikes: false,
+    (set, get) => {
+      // Keep the wrapped setter available to the post-hydration callback;
+      // Zustand can invoke that callback synchronously during store creation,
+      // before the exported hook variable itself has been assigned.
+      persistMigratedState = (state) => set(state);
+      return ({
+      catalogSeedVersion: CATALOG_SEED_VERSION,
+      likedSeedVersion: LIKED_SEED_VERSION,
+      catalogTrackIds: [],
       likedTrackIds: [],
       savedAlbumIds: [],
       followedArtistIds: [],
       userPlaylists: [],
       recentlyPlayed: [],
+      recentlyPlayedAt: {},
       searchHistory: [],
 
       toggleLike: (trackId) =>
@@ -67,7 +105,10 @@ export const useLibraryStore = create<LibraryState>()(
       isArtistFollowed: (artistId) => get().followedArtistIds.includes(artistId),
 
       createPlaylist: (title) => {
-        const id = `up-${Date.now()}`;
+        // Date.now() alone collides if two playlists are ever created within
+        // the same millisecond (e.g. a very fast double-click); the random
+        // suffix guarantees a unique id regardless of timing.
+        const id = `up-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
         set((s) => ({
           userPlaylists: [
             { id, title, description: "", coverSeed: id, trackIds: [], editable: true, ownerId: "you" },
@@ -108,15 +149,20 @@ export const useLibraryStore = create<LibraryState>()(
         })),
 
       pushRecentlyPlayed: (trackId) =>
-        set((s) => ({
-          recentlyPlayed: [trackId, ...s.recentlyPlayed.filter((id) => id !== trackId)].slice(0, 30),
-        })),
+        set((s) => {
+          const recentlyPlayed = [trackId, ...s.recentlyPlayed.filter((id) => id !== trackId)].slice(0, 30);
+          const recentlyPlayedAt = Object.fromEntries(
+            recentlyPlayed.map((id) => [id, id === trackId ? new Date().toISOString() : s.recentlyPlayedAt[id]]).filter(([, at]) => typeof at === "string")
+          );
+          return { recentlyPlayed, recentlyPlayedAt };
+        }),
       addSearchHistory: (query) =>
         set((s) => ({
           searchHistory: [query, ...s.searchHistory.filter((q) => q !== query)].slice(0, 10),
         })),
       clearSearchHistory: () => set({ searchHistory: [] }),
-    }),
+      });
+    },
     {
       name: "auralis-library",
       // localStorage can hold anything — a stale schema, hand-edited JSON,
@@ -126,8 +172,14 @@ export const useLibraryStore = create<LibraryState>()(
       merge: (persistedState, currentState) => {
         const persisted = (persistedState ?? {}) as Partial<LibraryState>;
         const asStringArray = (value: unknown): string[] =>
-          Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+          Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === "string"))] : [];
         const asString = (value: unknown, fallback: string): string => (typeof value === "string" ? value : fallback);
+        const asVersion = (value: unknown, fallback: number): number =>
+          typeof value === "number" && Number.isInteger(value) && value >= 0 ? value : fallback;
+        const asStringRecord = (value: unknown): Record<string, string> => {
+          if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+          return Object.fromEntries(Object.entries(value).filter(([, item]) => typeof item === "string"));
+        };
         // A playlist needs a real id and trackIds to be usable at all — those
         // entries are dropped. Every other field (title, description,
         // coverSeed, ...) is normalized to a safe default instead of being
@@ -149,28 +201,35 @@ export const useLibraryStore = create<LibraryState>()(
           };
         };
 
-        // One-time seed: pre-populate the Reference Liked Songs showcase
-        // tracks into Liked Songs on a visitor's very first load only. The
-        // flag (itself persisted) guarantees this never re-adds a track the
-        // user has since unliked.
-        const alreadySeeded = (persisted as { hasSeededReferenceLikes?: unknown }).hasSeededReferenceLikes === true;
-        const likedTrackIds = asStringArray(persisted.likedTrackIds);
-        const seededLikedTrackIds = alreadySeeded
-          ? likedTrackIds
-          : [...REFERENCE_LIKED_TRACK_IDS, ...likedTrackIds.filter((id) => !REFERENCE_LIKED_TRACK_IDS.includes(id))];
+        const legacyLikedSeeded = (persisted as { hasSeededReferenceLikes?: unknown }).hasSeededReferenceLikes === true;
+        const storedCatalogVersion = asVersion(persisted.catalogSeedVersion, 0);
+        const storedLikedVersion = asVersion(persisted.likedSeedVersion, legacyLikedSeeded ? LIKED_SEED_VERSION : 0);
+        const catalogTrackIds = applySeedMigrations(asStringArray(persisted.catalogTrackIds), storedCatalogVersion, CATALOG_SEED_VERSION, CATALOG_SEED_IDS_BY_VERSION);
+        const likedTrackIds = applySeedMigrations(asStringArray(persisted.likedTrackIds), storedLikedVersion, LIKED_SEED_VERSION, LIKED_SEED_IDS_BY_VERSION);
+        const recentlyPlayed = asStringArray(persisted.recentlyPlayed);
+        const recentlyPlayedAt = asStringRecord(persisted.recentlyPlayedAt);
 
         return {
           ...currentState,
-          hasSeededReferenceLikes: true,
-          likedTrackIds: seededLikedTrackIds,
+          catalogSeedVersion: CATALOG_SEED_VERSION,
+          likedSeedVersion: LIKED_SEED_VERSION,
+          catalogTrackIds,
+          likedTrackIds,
           savedAlbumIds: asStringArray(persisted.savedAlbumIds),
           followedArtistIds: asStringArray(persisted.followedArtistIds),
-          recentlyPlayed: asStringArray(persisted.recentlyPlayed),
+          recentlyPlayed,
+          recentlyPlayedAt,
           searchHistory: asStringArray(persisted.searchHistory),
           userPlaylists: Array.isArray(persisted.userPlaylists)
             ? persisted.userPlaylists.map(toPlaylist).filter((p): p is Playlist => p !== null)
             : [],
         };
+      },
+      // `merge` supplies the migrated state to Zustand but does not rewrite
+      // the old JSON by itself. A no-op state write commits the coerced,
+      // version-bumped snapshot so an unlike after migration stays unliked.
+      onRehydrateStorage: () => (state) => {
+        if (state) persistMigratedState?.({ catalogSeedVersion: state.catalogSeedVersion });
       },
     }
   )

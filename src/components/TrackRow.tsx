@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
-import { Heart, MoreHorizontal, Pause, Play, Plus } from "lucide-react";
+import { Heart, ListPlus, MoreHorizontal, Pause, Play, Plus } from "lucide-react";
 import type { Track } from "@/lib/types";
 import { getAlbum, getArtist } from "@/lib/demo-data";
 import { coverDataUri } from "@/lib/cover";
@@ -26,13 +26,22 @@ type Props = {
   showAlbum?: boolean;
   onPlay: () => void;
   onRemove?: () => void;
+  draggable?: boolean;
+  onDragStart?: () => void;
+  onDragOver?: (event: React.DragEvent<HTMLDivElement>) => void;
+  onDrop?: () => void;
+  onDragEnd?: () => void;
 };
 
-export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
+export function TrackRow({ track, index, showAlbum, onPlay, onRemove, draggable, onDragStart, onDragOver, onDrop, onDragEnd }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [playlistPickerOpen, setPlaylistPickerOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   useDismiss(menuRef, menuOpen, closeMenu);
+  const playlistPickerRef = useRef<HTMLDivElement>(null);
+  const closePlaylistPicker = useCallback(() => setPlaylistPickerOpen(false), []);
+  useDismiss(playlistPickerRef, playlistPickerOpen, closePlaylistPicker);
   const currentTrackId = usePlayerStore((s) => s.currentTrackId);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const togglePlay = usePlayerStore((s) => s.togglePlay);
@@ -41,6 +50,9 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
   const isLikedRaw = useLibraryStore((s) => s.isLiked(track.id));
   const isLiked = hydrated && isLikedRaw;
   const toggleLike = useLibraryStore((s) => s.toggleLike);
+  const userPlaylistsRaw = useLibraryStore((s) => s.userPlaylists);
+  const addTrackToPlaylist = useLibraryStore((s) => s.addTrackToPlaylist);
+  const userPlaylists = hydrated ? userPlaylistsRaw : [];
   const artist = getArtist(track.artistId);
   const album = getAlbum(track.albumId);
   const isCurrent = currentTrackId === track.id;
@@ -51,6 +63,11 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
       role="button"
       aria-disabled={!playable}
       tabIndex={playable ? 0 : -1}
+      draggable={draggable}
+      onDragStart={onDragStart}
+      onDragOver={onDragOver}
+      onDrop={onDrop}
+      onDragEnd={onDragEnd}
       onClick={() => {
         if (!playable) return;
         if (isCurrent) togglePlay();
@@ -151,6 +168,16 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
             >
               <Heart size={14} /> {isLiked ? "Remove from Liked" : "Save to Liked Songs"}
             </button>
+            <button
+              role="menuitem"
+              className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-left hover:bg-[var(--surface)]"
+              onClick={() => {
+                setPlaylistPickerOpen(true);
+                setMenuOpen(false);
+              }}
+            >
+              <ListPlus size={14} /> Add to playlist
+            </button>
             {artist && (
               <Link
                 role="menuitem"
@@ -186,6 +213,38 @@ export function TrackRow({ track, index, showAlbum, onPlay, onRemove }: Props) {
           </div>
         )}
       </div>
+      {playlistPickerOpen && (
+        <div ref={playlistPickerRef} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-label="Add to playlist">
+          <div className="w-full max-w-sm rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-elevated)] p-4 shadow-xl">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-lg font-semibold">Add to playlist</h2>
+              <button type="button" aria-label="Close playlist picker" onClick={closePlaylistPicker} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">×</button>
+            </div>
+            {userPlaylists.length === 0 ? (
+              <p className="text-sm text-[var(--text-secondary)]">Create a playlist in Your Library first.</p>
+            ) : (
+              <ul className="flex flex-col gap-1">
+                {userPlaylists.map((playlist) => {
+                  const added = playlist.trackIds.includes(track.id);
+                  return (
+                    <li key={playlist.id}>
+                      <button
+                        type="button"
+                        disabled={added}
+                        onClick={() => addTrackToPlaylist(playlist.id, track.id)}
+                        className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2 text-left text-sm hover:bg-[var(--surface)] disabled:cursor-default disabled:text-[var(--text-muted)]"
+                      >
+                        <span className="truncate">{playlist.title}</span>
+                        <span className="shrink-0 text-xs">{added ? "Already in this playlist" : "Add"}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

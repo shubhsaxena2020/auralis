@@ -48,19 +48,20 @@ type RealTrackSeed = {
   youtubeId: string | null;
   attribution: string | null;
   dateAdded: string;
+  dateAddedTimestamp: number;
 };
 
 const seeds: RealTrackSeed[] = [
-  { id: "rt1", title: "Sunburn", artistId: "rar1", albumId: "ral1", duration: 280, youtubeId: "lSFX1woZhNg", attribution: "Brian Cheng - Topic", dateAdded: "2 days ago" },
-  { id: "rt2", title: "Agar Tum Saath Ho", artistId: "rar2", albumId: "ral2", duration: 341, youtubeId: "sK7riqg2mr4", attribution: "T-Series", dateAdded: "2 days ago" },
-  { id: "rt3", title: "KU LO SA - A COLORS SHOW", artistId: "rar3", albumId: "ral3", duration: 147, youtubeId: "1pDQjwaH3qk", attribution: "COLORS", dateAdded: "2 days ago" },
-  { id: "rt4", title: "MONTAGEM DESERTICO - Slowed", artistId: "rar4", albumId: "ral4", duration: 110, youtubeId: "ubeXG2fAbK4", attribution: "DJ FallThox - Topic", dateAdded: "2 days ago" },
-  { id: "rt5", title: "FUNK MADA (ULTRA SLOWED)", artistId: "rar5", albumId: "ral5", duration: 105, youtubeId: "jGJAahkJx9o", attribution: "ICEDMANE - Topic", dateAdded: "3 days ago" },
-  { id: "rt6", title: "ACIDTEKK - Super Slowed", artistId: "rar6", albumId: "ral6", duration: 145, youtubeId: "czJ77MNsawU", attribution: "HELLBLADE - Topic", dateAdded: "1 week ago" },
-  { id: "rt7", title: "Базовый минимум", artistId: "rar7", albumId: "ral7", duration: 135, youtubeId: "ndHnHIgQxys", attribution: "SABI - Topic", dateAdded: "1 week ago" },
-  { id: "rt8", title: "CLEARED - Remix (Slowed)", artistId: "rar8", albumId: "ral8", duration: 167, youtubeId: "8V8B3UxzlvU", attribution: "Lilithzplug - Topic", dateAdded: "1 week ago" },
-  { id: "rt9", title: "Wrap Me In Plastic - Slowed Down Version", artistId: "rar9", albumId: "ral9", duration: 147, youtubeId: "vvfBF9bt29g", attribution: "Chromance - Topic", dateAdded: "1 week ago" },
-  { id: "rt10", title: "Get High", artistId: "rar10", albumId: "ral10", duration: 231, youtubeId: null, attribution: null, dateAdded: "1 week ago" },
+  { id: "rt1", title: "Sunburn", artistId: "rar1", albumId: "ral1", duration: 280, youtubeId: "lSFX1woZhNg", attribution: "Brian Cheng - Topic", dateAdded: "2 days ago", dateAddedTimestamp: Date.UTC(2026, 8, 14) },
+  { id: "rt2", title: "Agar Tum Saath Ho", artistId: "rar2", albumId: "ral2", duration: 341, youtubeId: "sK7riqg2mr4", attribution: "T-Series", dateAdded: "2 days ago", dateAddedTimestamp: Date.UTC(2026, 8, 14) },
+  { id: "rt3", title: "KU LO SA - A COLORS SHOW", artistId: "rar3", albumId: "ral3", duration: 147, youtubeId: "1pDQjwaH3qk", attribution: "COLORS", dateAdded: "2 days ago", dateAddedTimestamp: Date.UTC(2026, 8, 14) },
+  { id: "rt4", title: "MONTAGEM DESERTICO - Slowed", artistId: "rar4", albumId: "ral4", duration: 110, youtubeId: "ubeXG2fAbK4", attribution: "DJ FallThox - Topic", dateAdded: "2 days ago", dateAddedTimestamp: Date.UTC(2026, 8, 14) },
+  { id: "rt5", title: "FUNK MADA (ULTRA SLOWED)", artistId: "rar5", albumId: "ral5", duration: 105, youtubeId: "jGJAahkJx9o", attribution: "ICEDMANE - Topic", dateAdded: "3 days ago", dateAddedTimestamp: Date.UTC(2026, 8, 13) },
+  { id: "rt6", title: "ACIDTEKK - Super Slowed", artistId: "rar6", albumId: "ral6", duration: 145, youtubeId: "czJ77MNsawU", attribution: "HELLBLADE - Topic", dateAdded: "1 week ago", dateAddedTimestamp: Date.UTC(2026, 8, 9) },
+  { id: "rt7", title: "Базовый минимум", artistId: "rar7", albumId: "ral7", duration: 135, youtubeId: "ndHnHIgQxys", attribution: "SABI - Topic", dateAdded: "1 week ago", dateAddedTimestamp: Date.UTC(2026, 8, 9) },
+  { id: "rt8", title: "CLEARED - Remix (Slowed)", artistId: "rar8", albumId: "ral8", duration: 167, youtubeId: "8V8B3UxzlvU", attribution: "Lilithzplug - Topic", dateAdded: "1 week ago", dateAddedTimestamp: Date.UTC(2026, 8, 9) },
+  { id: "rt9", title: "Wrap Me In Plastic - Slowed Down Version", artistId: "rar9", albumId: "ral9", duration: 147, youtubeId: "vvfBF9bt29g", attribution: "Chromance - Topic", dateAdded: "1 week ago", dateAddedTimestamp: Date.UTC(2026, 8, 9) },
+  { id: "rt10", title: "Get High", artistId: "rar10", albumId: "ral10", duration: 231, youtubeId: null, attribution: null, dateAdded: "1 week ago", dateAddedTimestamp: Date.UTC(2026, 8, 9) },
 ];
 
 export const realTracks: Track[] = seeds.map((s) => ({
@@ -71,6 +72,7 @@ export const realTracks: Track[] = seeds.map((s) => ({
   duration: s.duration,
   trackNumber: 1,
   dateAdded: s.dateAdded,
+  dateAddedTimestamp: s.dateAddedTimestamp,
   source: s.youtubeId
     ? { provider: "youtube", id: s.youtubeId, verified: true, attribution: s.attribution ?? undefined }
     : { provider: "youtube", id: "", verified: false },

@@ -15,6 +15,10 @@ test("malformed persisted state does not crash the app (regression for a real pr
           searchHistory: null,
           savedAlbumIds: null,
           followedArtistIds: null,
+          catalogSeedVersion: "broken",
+          likedSeedVersion: null,
+          catalogTrackIds: "broken",
+          recentlyPlayedAt: null,
         },
         version: 0,
       })

@@ -5,7 +5,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { Pencil, Play, Plus, Shuffle, Trash2, X } from "lucide-react";
 import { EntityHeader } from "@/components/EntityHeader";
 import { TrackRow } from "@/components/TrackRow";
-import { getPlaylist, getTrack, tracks as allTracks } from "@/lib/demo-data";
+import { getAlbum, getArtist, getPlaylist, getTrack, normalizeSearchText, tracks as allTracks } from "@/lib/demo-data";
 import { usePlayerStore } from "@/stores/player-store";
 import { useLibraryStore } from "@/stores/library-store";
 import { useLibraryHydrated } from "@/lib/use-library-hydrated";
@@ -20,6 +20,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
   const deletePlaylist = useLibraryStore((s) => s.deletePlaylist);
   const addTrackToPlaylist = useLibraryStore((s) => s.addTrackToPlaylist);
   const removeTrackFromPlaylist = useLibraryStore((s) => s.removeTrackFromPlaylist);
+  const reorderPlaylistTrack = useLibraryStore((s) => s.reorderPlaylistTrack);
   const playContext = usePlayerStore((s) => s.playContext);
   const toggleShuffle = usePlayerStore((s) => s.toggleShuffle);
   const shuffleOn = usePlayerStore((s) => s.shuffle);
@@ -29,6 +30,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerQuery, setPickerQuery] = useState("");
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
   const deleteDialogRef = useRef<HTMLDivElement>(null);
   const closeDeleteDialog = useCallback(() => setConfirmDelete(false), []);
   useDismiss(deleteDialogRef, confirmDelete, closeDeleteDialog);
@@ -40,8 +42,8 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
   const editable = !!playlist?.editable;
 
   const filteredCatalog = useMemo(() => {
-    const q = pickerQuery.trim().toLowerCase();
-    return allTracks.filter((t) => !q || t.title.toLowerCase().includes(q)).slice(0, 30);
+    const q = normalizeSearchText(pickerQuery);
+    return allTracks.filter((t) => !q || normalizeSearchText(t.title).includes(q) || normalizeSearchText(getArtist(t.artistId)?.name ?? "").includes(q)).slice(0, 30);
   }, [pickerQuery]);
 
   if (!playlist) {
@@ -56,6 +58,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
 
   const trackList = playlist.trackIds.map(getTrack).filter((t): t is NonNullable<typeof t> => !!t);
   const totalMin = Math.round(trackList.reduce((sum, t) => sum + t.duration, 0) / 60);
+  const firstAlbum = trackList[0] ? getAlbum(trackList[0].albumId) : undefined;
 
   return (
     <div className="flex flex-col gap-6 pt-4">
@@ -63,7 +66,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
         type="Playlist"
         title={playlist.title}
         subtitle={`${playlist.description ? playlist.description + " · " : ""}${trackList.length} songs, ${totalMin} min`}
-        coverSeed={playlist.coverSeed}
+        coverSeed={firstAlbum?.coverSeed ?? playlist.coverSeed}
       >
         {editable &&
           (renaming ? (
@@ -151,6 +154,14 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
             track={t}
             index={i}
             showAlbum
+            draggable={editable}
+            onDragStart={() => setDragIndex(i)}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={() => {
+              if (dragIndex !== null && dragIndex !== i) reorderPlaylistTrack(playlist.id, dragIndex, i);
+              setDragIndex(null);
+            }}
+            onDragEnd={() => setDragIndex(null)}
             onPlay={() => playContext(t.id, playlist.trackIds, { type: "playlist", id: playlist.id })}
             onRemove={editable ? () => removeTrackFromPlaylist(playlist.id, t.id) : undefined}
           />

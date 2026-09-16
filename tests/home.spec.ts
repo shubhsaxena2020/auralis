@@ -28,8 +28,8 @@ test("home loads with no console errors and no horizontal overflow", async ({ pa
 
 test("home shelves are populated and navigable", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Made for You" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Popular Right Now" })).toBeVisible();
-  await page.getByRole("link", { name: "Marlow Vance Indie Folk" }).click();
-  await expect(page).toHaveURL(/\/artist\/ar1/);
+  await expect(page.getByRole("heading", { name: "Quick Access" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Recently Added" })).toBeVisible();
+  await page.locator('a[href="/playlist/pl1"]').last().click();
+  await expect(page).toHaveURL(/\/playlist\/pl1/);
 });

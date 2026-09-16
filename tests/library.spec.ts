@@ -22,5 +22,6 @@ test("Artists and Albums filters do not leak the Liked Songs playlist card", asy
 test("new playlist appears in the sidebar and library grid", async ({ page }) => {
   await page.goto("/library");
   await page.getByRole("button", { name: "New Playlist" }).click();
-  await expect(page.getByRole("main").getByText("My Playlist")).toBeVisible();
+  await expect(page).toHaveURL(/\/playlist\/up-/);
+  await expect(page.getByRole("heading", { name: /My Playlist #/ })).toBeVisible();
 });
